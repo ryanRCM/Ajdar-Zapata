@@ -35,6 +35,7 @@
 - **A4: the same palette** ("the actual menu give it same colour palette"): orange page, black ink, black heading bars and number tags. One palette file: `tools/print_palette.py`. Words unchanged.
 
 ## Ryan's decisions, 29 Nov 2026 (opening day)
+- **Ingredients, 16:29** (Ryan: "make sure this is updated everywhere"): **14** Royal Zapata Sandwich and **15** Giant Ajdar Zapata **+ lettuce**; **20** Royal Zapata Burger **no pickles**; **21** Giant Zapata Burger **no pickles, + lettuce** (its pickle sauce stays); **35** Ajdar Hot Dog **+ tomato and lettuce**. English and Persian, in the list, so on the TVs, the A4, the chef sheet and the phone menu at once (the leaflet has no ingredients). `menu-check.py --diff` showed exactly these 10 lines; every output checked against the list.
 - **Persian ingredients on the TVs too** (16:09: "update the menu board to have Persian ingredients there as well"): `DESC_FA = True`. Text scale 0.65 on both TVs (0.766 before), the left TV's columns widened to 1400 so it stays as big as it can, the allergy notice's title a little smaller so it fits the side column. `tools/menu-check.py` now checks the Persian ingredients on the TVs too. To take them off again: `DESC_FA = False`, rebuild.
 
 ## Mama's sheet, 26 Nov 2026 15:17 (two handwritten pages, read out by Ryan; live the same afternoon)
