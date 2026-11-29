@@ -1,22 +1,22 @@
 /* Made by tools/make-sections.py: do not edit by hand. The two halves of the menu, one per shop TV, still. */
-/* half 1: text scale 0.766 (this half alone would fit 0.766) */
+/* half 1: text scale 0.650 (this half alone would fit 0.657) */
 html.half-1 .sec-sauces { display: none; }
 html.half-1 .sec-drinks { display: none; }
 html.half-1 .sec-platters { display: none; }
 html.half-1 .sec-shawarma { display: none; }
 html.half-1 .sec-hotdogs { display: none; }
-html.half-1 .sec-starters { left: 0.729%; top: 1.111%; width: 48.958%; height: 52.552%; }
-html.half-1 .sec-sandwiches { left: 0.729%; top: 54.775%; width: 48.958%; height: 44.114%; }
-html.half-1 .sec-burgers { left: 50.313%; top: 1.111%; width: 48.958%; height: 55.814%; }
-html.half-1 .sec-doner { left: 50.313%; top: 58.037%; width: 48.958%; height: 40.852%; }
-/* half 2: text scale 0.766 (this half alone would fit 0.767) */
+html.half-1 .sec-starters { left: 0.729%; top: 1.111%; width: 48.958%; height: 51.732%; }
+html.half-1 .sec-sandwiches { left: 0.729%; top: 53.955%; width: 48.958%; height: 44.934%; }
+html.half-1 .sec-burgers { left: 50.313%; top: 1.111%; width: 48.958%; height: 54.861%; }
+html.half-1 .sec-doner { left: 50.313%; top: 57.083%; width: 48.958%; height: 41.806%; }
+/* half 2: text scale 0.650 (this half alone would fit 0.650) */
 html.half-2 .sec-starters { display: none; }
 html.half-2 .sec-sandwiches { display: none; }
 html.half-2 .sec-burgers { display: none; }
 html.half-2 .sec-doner { display: none; }
-html.half-2 .sec-platters { left: 0.729%; top: 1.111%; width: 72.943%; height: 27.739%; }
-html.half-2 .sec-shawarma { left: 0.729%; top: 29.961%; width: 72.943%; height: 27.739%; }
-html.half-2 .sec-hotdogs { left: 0.729%; top: 58.811%; width: 72.943%; height: 40.077%; }
-html.half-2 .sec-sauces { left: 74.297%; top: 1.111%; width: 24.974%; height: 28.230%; }
-html.half-2 .sec-drinks { left: 74.297%; top: 30.453%; width: 24.974%; height: 35.250%; }
-html.half-2 .note { display: flex; left: 74.297%; top: 66.814%; width: 24.974%; height: 32.075%; }
+html.half-2 .sec-platters { left: 0.729%; top: 1.111%; width: 76.571%; height: 27.240%; }
+html.half-2 .sec-shawarma { left: 0.729%; top: 29.462%; width: 76.571%; height: 27.240%; }
+html.half-2 .sec-hotdogs { left: 0.729%; top: 57.812%; width: 76.571%; height: 41.076%; }
+html.half-2 .sec-sauces { left: 77.925%; top: 1.111%; width: 21.346%; height: 24.232%; }
+html.half-2 .sec-drinks { left: 77.925%; top: 26.454%; width: 21.346%; height: 30.187%; }
+html.half-2 .note { display: flex; left: 77.925%; top: 57.752%; width: 21.346%; height: 41.137%; }

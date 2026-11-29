@@ -104,7 +104,7 @@ def check():
     # 2. the TV panels (what tools/sections.cjs photographs)
     src = rd('tools/make-sections.py'); tree = ast.parse(src)
     const = {t.id: ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) for t in n.targets
-             if isinstance(t, ast.Name) and t.id in ('DESC', 'HALVES', 'KEY')}
+             if isinstance(t, ast.Name) and t.id in ('DESC', 'DESC_FA', 'HALVES', 'KEY')}
     strip = lambda s: ' '.join(U(re.sub(r'<[^>]+>', ' ', s)).split())
     for mon in (1, 2):
         try: tv = rd(f'tools/.sections-{mon}.html')
@@ -119,6 +119,7 @@ def check():
                 if not x: bad.append(f'TV{mon}: {n} is not in the list'); continue
                 need = [x['en'].upper().split(' · ')[0], x['fa']] + [p.replace('M ', '').replace('L ', '') for p in x['price'].split(' · ')]
                 if sid in const['DESC'] and x['den']: need.append(x['den'])
+                if sid in const['DESC'] and x['den'] and const.get('DESC_FA') and x['dfa']: need.append(x['dfa'])   # Persian ingredients (Ryan, 29 Nov 2026)
                 for v in need:
                     if v not in full: bad.append(f'TV{mon}: {n} missing "{v[:50]}"')
         for n in set(items) - seen: bad.append(f'TV{mon}: {n} {items[n]["en"]} missing')

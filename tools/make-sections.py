@@ -14,9 +14,9 @@ PALETTE = {1: {'heading': (120, 10, 0), 'price': (222, 22, 10), 'persian': (168,
            2: {'heading': (110, 6, 0), 'price': (206, 14, 30), 'persian': (150, 46, 0), 'name': (14, 10, 8), 'desc': (70, 46, 34)}}
 KEY = {'STARTERS & SIDES': 'starters', 'SAUCE SELECTION': 'sauces', 'SANDWICHES': 'sandwiches', 'BURGERS': 'burgers', 'DONER BAGUETTES': 'doner',
        'DONER PLATTERS': 'platters', 'SHAWARMA': 'shawarma', 'HOT DOGS': 'hotdogs', 'DRINKS': 'drinks'}
-WIDTH = {'starters': 1200, 'sauces': 600, 'drinks': 600, 'sandwiches': 1200, 'burgers': 1200, 'doner': 1200, 'platters': 1800, 'shawarma': 1800, 'hotdogs': 1800}   # TV1 columns 1200, TV2's food column 1800 (fills it), the side column (sauces, drinks) 600 (Ryan, 27 Nov 2026)
+WIDTH = {'starters': 1400, 'sauces': 600, 'drinks': 600, 'sandwiches': 1400, 'burgers': 1400, 'doner': 1400, 'platters': 1800, 'shawarma': 1800, 'hotdogs': 1800}   # TV1 columns 1400 (29 Nov: with the Persian ingredients, the widest that keeps the text biggest), TV2's food column 1800, the side column (sauces, drinks) 600 (Ryan, 27 Nov 2026)
 DESC = {'starters', 'sandwiches', 'burgers', 'doner', 'platters', 'shawarma', 'hotdogs'}   # ingredients on every item that has them (Ryan, 26 Nov 2026: "everything ... ingredients")
-DESC_FA = False   # Persian ingredients too would halve the size of the whole board (26 Nov 2026: scale 0.50 vs 0.71); they are on the A4. True to show them
+DESC_FA = True   # Persian ingredients too (Ryan, 29 Nov 2026: "update the menu board to have Persian ingredients there as well"; on 26 Nov they were left off for size)
 STATIC = [['starters', 'sandwiches', 'burgers'], ['drinks', 'sauces'], ['doner', 'platters', 'shawarma', 'hotdogs']]
 # The halves: ONE menu split across the two TVs, read left to right (Ryan, 27 Nov 2026: "it's always going to be one
 # menu split across the two monitors"; "sauces and drinks smaller, to the side"): left TV Starters, Sandwiches |
@@ -70,7 +70,7 @@ body{{font-family:'Barlow Semi Condensed',sans-serif;color:{c['name']};padding:4
 .t{{font:400 38px/1 'Bebas Neue',sans-serif;letter-spacing:.6px;-webkit-text-stroke:.7px {c['name']};white-space:nowrap}} .t.sm{{font-size:31px}}
 .pill{{display:inline-block;vertical-align:middle;margin:-6px 0 0 14px;border:2.5px solid {c['price']};color:{c['price']};border-radius:99px;font:700 16px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;padding:4px 12px 5px;-webkit-text-stroke:0}}
 .d{{font:500 20px/1.25 'Barlow Semi Condensed',sans-serif;color:{c['desc']};margin-top:5px;letter-spacing:.2px}}
-.dfa{{font:600 19px/1.5 'Vazirmatn',sans-serif;color:{c['desc']};margin-top:2px;text-align:right}}
+.dfa{{font:600 19px/1.38 'Vazirmatn',sans-serif;color:{c['desc']};margin-top:2px;text-align:right}}
 .f{{font:800 28px/1.3 'Vazirmatn',sans-serif;color:{c['persian']};white-space:nowrap}}
 .p,.ml{{font:400 48px/1 'Bebas Neue',sans-serif;color:{c['price']};letter-spacing:1px;-webkit-text-stroke:1px {c['price']};min-width:132px;text-align:right;white-space:nowrap}}
 .ml{{min-width:150px;font-size:44px}} .ml i{{font:800 19px/1 'Barlow Semi Condensed',sans-serif;font-style:normal;-webkit-text-stroke:0;background:{c['price']};color:#fff;border-radius:6px;padding:3px 7px 4px;margin-right:7px;vertical-align:9px;letter-spacing:0}}
