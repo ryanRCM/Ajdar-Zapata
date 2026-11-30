@@ -33,15 +33,15 @@ body{{margin:0}}
 .n{{margin-top:1px}}
 .b{{flex:1;min-width:0}}
 .l1{{display:flex;align-items:baseline;gap:8px}}
-.t{{flex:1;min-width:0;font:800 14px/1.2 'Barlow Condensed';text-transform:uppercase;color:{INK}}}
-.f{{font:800 12px/1.2 Vazirmatn;color:{BROWN};direction:rtl;white-space:nowrap}}
+.t{{flex:1;min-width:0;font:900 14px/1.2 'Barlow Condensed';text-transform:uppercase;color:{INK};-webkit-text-stroke:.35px {INK}}}
+.f{{font:900 12px/1.2 Vazirmatn;color:{BROWN};direction:rtl;white-space:nowrap;-webkit-text-stroke:.5px {BROWN}}}
 .p{{flex:0 0 auto;text-align:right;font:800 16px/1 'Barlow Condensed';color:{INK};white-space:nowrap}}
 .c{{white-space:nowrap;display:inline-block;font:500 7.5px/1 Barlow;letter-spacing:1px;color:{INK};border:1px solid {INK};border-radius:9px;padding:1px 5px;margin-left:5px;vertical-align:2px}}
 .d{{font:600 9px/1.3 Barlow;color:{INK};margin-top:2px}}
-.dfa{{font:600 9px/1.5 Vazirmatn;color:{BROWN};direction:rtl;text-align:right;margin-top:1px}}
+.dfa{{font:700 9px/1.5 Vazirmatn;color:{BROWN};direction:rtl;text-align:right;margin-top:1px}}
 .s{{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid {RULE};padding:4px 0}}
-.s span{{font:800 13.5px 'Barlow Condensed';color:{INK};text-transform:uppercase}}
-.s em{{font:800 12px Vazirmatn;color:{BROWN};font-style:normal;direction:rtl}}
+.s span{{font:900 13.5px 'Barlow Condensed';-webkit-text-stroke:.3px {INK};color:{INK};text-transform:uppercase}}
+.s em{{font:900 12px Vazirmatn;-webkit-text-stroke:.45px {BROWN};color:{BROWN};font-style:normal;direction:rtl}}
 .s strong{{font:800 14px 'Barlow Condensed';color:{INK}}}
 .dn{{display:inline-block;width:20px;color:{INK};font-weight:800}}
 .pg{{}}"""
@@ -77,7 +77,7 @@ def page(title, inner, k=1.0):
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=Barlow:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
 {scss(k)}
 </style>

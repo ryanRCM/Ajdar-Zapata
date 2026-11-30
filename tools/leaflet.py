@@ -46,12 +46,12 @@ CSS = BAR_CSS + f"""
 body{{margin:0}}
 .h{{padding:4px 8px 3px;margin:0 0 2px}}
 .r{{display:flex;align-items:center;gap:6px;border-bottom:1px solid {RULE};padding:2px 0}}
-.t{{flex:1;min-width:0;font:800 12px/1.1 'Barlow Condensed';text-transform:uppercase;color:{INK}}}
-.f{{font:800 11px/1.15 Vazirmatn;color:{BROWN};direction:rtl;white-space:nowrap}}
+.t{{flex:1;min-width:0;font:900 12px/1.1 'Barlow Condensed';text-transform:uppercase;color:{INK};-webkit-text-stroke:.3px {INK}}}
+.f{{font:900 11px/1.15 Vazirmatn;color:{BROWN};direction:rtl;white-space:nowrap;-webkit-text-stroke:.45px {BROWN}}}
 .p{{flex:0 0 auto;min-width:36px;text-align:right;font:800 13px/1 'Barlow Condensed';color:{INK};white-space:nowrap}}
 .s{{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid {RULE};padding:2px 0}}
-.s span{{font:800 12px 'Barlow Condensed';color:{INK};text-transform:uppercase}}
-.s em{{font:800 11px Vazirmatn;color:{BROWN};font-style:normal;direction:rtl}}
+.s span{{font:900 12px 'Barlow Condensed';-webkit-text-stroke:.3px {INK};color:{INK};text-transform:uppercase}}
+.s em{{font:900 11px Vazirmatn;-webkit-text-stroke:.4px {BROWN};color:{BROWN};font-style:normal;direction:rtl}}
 .s strong{{font:800 13px 'Barlow Condensed';color:{INK}}}
 .dn{{display:inline-block;width:17px;color:{INK};font-weight:800}}
 .sec{{position:relative;margin-top:40px}}
@@ -93,7 +93,7 @@ def page(title, inner, k, pad):
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=Barlow:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
 {scss(k)}
 </style>

@@ -14,5 +14,5 @@ RULE = 'rgba(0,0,0,.3)'
 # section heading: a black bar with orange English and soft-orange Persian; number tags black with orange figures
 BAR_CSS = f""".h{{display:flex;justify-content:space-between;align-items:center;background:{INK};border-radius:5px;padding:5px 9px 4px;margin:0 0 3px}}
 .h b{{font:800 19px/1 'Barlow Condensed';color:{ORANGE};letter-spacing:1.3px}}
-.h i{{font:800 15px/1 Vazirmatn;color:{SOFT};font-style:normal;direction:rtl}}
+.h i{{font:900 15px/1 Vazirmatn;color:{SOFT};font-style:normal;direction:rtl;-webkit-text-stroke:.3px {SOFT}}}
 .n{{flex:0 0 18px;height:18px;border-radius:3px;background:{INK};color:{ORANGE};font:800 11px/18px 'Barlow Condensed';text-align:center}}"""
