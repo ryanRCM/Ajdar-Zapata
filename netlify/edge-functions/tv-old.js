@@ -13,10 +13,13 @@
 // Each TV also gets its half in the az_tv cookie, which the current TV page reads when it starts: after a restart it
 // knows which TV it is with no remote and no help. Every answer is logged (Netlify's request log, "logs").
 // Remove this file once no TV asks without p= (Netlify's log); Netlify is then just the host again.
-const CYCLE = 120000, T0 = Date.UTC(2026, 10, 27, 13, 45);   // the fit's reference time, 27 Nov 2026 13:45 UTC
+// Refitted 30 Nov 2026 on the last 20 hours of the log (the drift had slowed to -8.0 / -8.3 s a day, so the 27 Nov lines
+// were 0.4 s off and would have run out of their window within a day). To refit: arrival ms mod 120000 of each TV's
+// requests over a day (the log's "arrived"), a straight line per TV, T0 = now; t = each TV's clock reading now.
+const CYCLE = 120000, T0 = Date.UTC(2026, 10, 30, 12, 38);   // the fit's reference time, 30 Nov 2026 12:38 UTC
 const TV = [
-  { half: 1, side: 'left', at: 110074, perDay: -8241, t: 114341 },    // ms into the 2-minute cycle at T0; drift per day
-  { half: 2, side: 'right', at: 108940, perDay: -8558, t: 115241 },
+  { half: 1, side: 'left', at: 86143, perDay: -8046, t: 90260 },    // ms into the 2-minute cycle at T0; drift per day
+  { half: 2, side: 'right', at: 84015, perDay: -8299, t: 88289 },
 ];
 const apart = (a, b) => { const d = (((a - b) % CYCLE) + CYCLE) % CYCLE; return Math.min(d, CYCLE - d); };
 // When the request arrived, to the millisecond: Netlify's request ID is a ULID, which begins with it. (Date.now() here
@@ -31,12 +34,15 @@ export default async (request, context) => {
   if (!t) return;
   const clock = Date.now(), byId = ulidMs(context.requestId) || ulidMs(request.headers.get('x-nf-request-id'));
   const now = byId && byId <= clock + 1000 && byId > clock - 10000 ? byId : clock, days = (now - T0) / 86400000;
-  const near = TV.map(tv => ({ tv, d: apart(now, tv.at + tv.perDay * days), dt: apart(t, tv.t) })).sort((a, b) => a.d - b.d);
-  // 1. its clock reading exactly as that TV's (until it corrects its clock), arriving about when that TV does
-  let pick = near.find(n => n.dt <= 50 && n.d <= 700);
+  const at = TV.map(tv => tv.at + tv.perDay * days);
+  const near = TV.map((tv, i) => ({ tv, d: apart(now, at[i]), dt: apart(t, tv.t) })).sort((a, b) => a.d - b.d);
+  // how far from its line a request may be: nearly half the gap between the two lines (2.1 s on 30 Nov, growing), at most 1 s
+  const room = Math.min(1000, apart(at[0], at[1]) / 2 - 100);
+  // 1. its clock reading as that TV's (until it corrects its clock), arriving about when that TV does
+  let pick = near.find(n => n.dt <= 60 && n.d <= room);
   // 2. else by when it arrives: clearly the nearer of the two lines (only with the exact arrival time: a late clock
   //    would make the right TV look like the left one)
-  if (!pick && now === byId && near[0].d <= 600 && near[1].d - near[0].d >= 300) pick = near[0];
+  if (!pick && now === byId && near[0].d <= room && near[1].d - near[0].d >= 300) pick = near[0];
   console.log(`tv-old t ${t % CYCLE} arrived ${now % CYCLE} (${now === byId ? 'request id' : 'clock'}): ${near.map(n => `${n.tv.side} ${Math.round(n.d)}ms`).join(', ')} -> ${pick ? pick.tv.side : 'whole menu'}`);
   if (!pick) return;
   const half = pick.tv.half;

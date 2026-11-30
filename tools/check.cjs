@@ -260,14 +260,15 @@ const server = http.createServer((req, res) => {
       } finally { Date.now = realNow; console.log = realLog; } };
     const want = (now, half) => { const d = new Date(now), mo = d.getUTCMonth() + 1, x = mo === 11 || mo === 12 || (mo === 1 && d.getUTCDate() <= 6);
       return { all: (x && show['tv' + half + 'x']) || show['tv' + half], cookie: 'az_tv=' + half }; };
-    const T0 = Date.UTC(2026, 10, 27, 13, 45), in2 = T0 + 2 * 86400000, at2 = in2 - (in2 % 120000) + 93592;   // left's line, 2 days on
+    const T0 = Date.UTC(2026, 10, 30, 12, 38), in3 = T0 + 3 * 86400000, at3 = in3 - (in3 % 120000) + 62005;   // left's line, 3 days on
+    const mid = T0 - (T0 % 120000) + 85079;   // halfway between the two lines
     const cases = [
-      ['left TV, 27 Nov 13:45', 1795787150009, 't=1795787154341', 1], ['right TV, 27 Nov 13:45', 1795787148915, 't=1795787155241', 2],
-      ['left TV, 26 Nov 15:05 (before its clock jumped)', 1795705557823, 't=1795705571111', 1], ['right TV, 26 Nov 15:05', 1795705556965, 't=1795705560719', 2],
-      ['left TV in 2 days, clock corrected', at2, 't=' + (at2 + 7777), 1], ['between the two', 1795787149462, 't=1795787150000', 0],
-      ['another time', 1795787100000, 't=1795787100000', 0], ['the current page', 1795787150009, 't=1795787154341&p=x', 0],
-      ['right TV, clock corrected, function 0.9 s late (cold start)', 1795787148915, 't=1795787150000', 2, 900],
-      ['right TV, clock corrected, late, no request ID', 1795787148915, 't=1795787150000', 0, 900, false]];
+      ['left TV, 30 Nov 12:39', 1796042366108, 't=1796042370260', 1], ['right TV, 30 Nov 12:39', 1796042364011, 't=1796042368289', 2],
+      ['left TV, 29 Nov 16:43 (clock reading since corrected)', 1795970612779, 't=1795970618639', 1], ['right TV, 29 Nov 16:43', 1795970610891, 't=1795970618200', 2],
+      ['left TV in 3 days, clock corrected', at3, 't=' + (at3 + 7777), 1], ['between the two', mid, 't=' + (mid + 3333), 0],
+      ['another time', 1796042340000, 't=1796042340000', 0], ['the current page', 1796042366108, 't=1796042370260&p=x', 0],
+      ['right TV, clock corrected, function 0.9 s late (cold start)', 1796042364011, 't=1796042360000', 2, 900],
+      ['right TV, clock corrected, late, no request ID', 1796042364011, 't=1796042360000', 0, 900, false]];
     for (const [name, now, q, half, late, id] of cases) {
       const got = await ask(now, q, late, id), exp = half ? want(now, half) : { all: 'untouched', cookie: '' };
       const pass = got.all === exp.all && got.cookie === exp.cookie; ok = ok && pass;
