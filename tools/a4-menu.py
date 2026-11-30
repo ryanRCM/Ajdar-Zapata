@@ -1,5 +1,6 @@
 """The double-sided A4 menu for sending out (Ryan, 26 Nov 2026), built from tools/make-menu.py.
-Orange page, black ink: the same palette as the leaflet (tools/print_palette.py; Ryan, 27 Nov 2026).
+Orange page, black ink: the same palette as the leaflet (tools/print_palette.py; Ryan, 27 Nov 2026); 30 Nov: brighter
+orange, all text pure black, names heavier, ingredients a touch smaller ("a bit thicker", "doesn't look brown", "more contrasty").
 Writes menu/a4/Main.dc.html (front) and menu/a4/Back.dc.html (back): the two artboards of Ryan's Claude Design
 artifact "Ajdar Zapata A4 Menu" (https://claude.ai/artifact/Lip9yS3R3pBajm6cpGiJEK): publish them there. The PDF:
 node tools/a4-pdf.cjs (or the artifact's Export > PDF). The logo is that artifact's upload (/_blob/...), also menu/a4/logo.png. K1/K2 scale the text so each
@@ -32,15 +33,15 @@ body{{margin:0}}
 .n{{margin-top:1px}}
 .b{{flex:1;min-width:0}}
 .l1{{display:flex;align-items:baseline;gap:8px}}
-.t{{flex:1;min-width:0;font:700 14px/1.2 'Barlow Condensed';text-transform:uppercase;color:{INK}}}
-.f{{font:700 12px/1.2 Vazirmatn;color:{BROWN};direction:rtl;white-space:nowrap}}
+.t{{flex:1;min-width:0;font:800 14px/1.2 'Barlow Condensed';text-transform:uppercase;color:{INK}}}
+.f{{font:800 12px/1.2 Vazirmatn;color:{BROWN};direction:rtl;white-space:nowrap}}
 .p{{flex:0 0 auto;text-align:right;font:800 16px/1 'Barlow Condensed';color:{INK};white-space:nowrap}}
 .c{{white-space:nowrap;display:inline-block;font:500 7.5px/1 Barlow;letter-spacing:1px;color:{INK};border:1px solid {INK};border-radius:9px;padding:1px 5px;margin-left:5px;vertical-align:2px}}
-.d{{font:500 9.5px/1.3 Barlow;color:#2b1a0e;margin-top:2px}}
-.dfa{{font:500 9.5px/1.5 Vazirmatn;color:{BROWN};direction:rtl;text-align:right;margin-top:1px}}
+.d{{font:600 9px/1.3 Barlow;color:{INK};margin-top:2px}}
+.dfa{{font:600 9px/1.5 Vazirmatn;color:{BROWN};direction:rtl;text-align:right;margin-top:1px}}
 .s{{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid {RULE};padding:4px 0}}
-.s span{{font:700 13.5px 'Barlow Condensed';color:{INK};text-transform:uppercase}}
-.s em{{font:600 12px Vazirmatn;color:{BROWN};font-style:normal;direction:rtl}}
+.s span{{font:800 13.5px 'Barlow Condensed';color:{INK};text-transform:uppercase}}
+.s em{{font:800 12px Vazirmatn;color:{BROWN};font-style:normal;direction:rtl}}
 .s strong{{font:800 14px 'Barlow Condensed';color:{INK}}}
 .dn{{display:inline-block;width:20px;color:{INK};font-weight:800}}
 .pg{{}}"""
@@ -76,7 +77,7 @@ def page(title, inner, k=1.0):
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500&amp;family=Vazirmatn:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 {scss(k)}
 </style>
@@ -111,7 +112,7 @@ back = (f'<div style="display: flex; justify-content: center; margin-bottom: 8px
 <div>{drinks}</div></div>
 </div>
 <div style="margin-top: 10px; background: {INK}; border-radius: 8px; padding: 7px 12px; text-align: center; font: 800 19px/1.2 'Barlow Condensed', sans-serif; color: {ORANGE}; letter-spacing: 0.5px">864 High Road, London N12 9RH · Tel 020 8259 4026 · ajdarzapata.co.uk</div>
-<div style="margin-top: 10px; border: 1.5px solid {INK}; border-radius: 8px; padding: 9px 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; color: {INK}; font: 500 10.5px/1.4 Barlow, sans-serif">
+<div style="margin-top: 10px; border: 1.5px solid {INK}; border-radius: 8px; padding: 9px 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; color: {INK}; font: 600 10.5px/1.4 Barlow, sans-serif">
 <p style="margin: 0; font-size: 12px; line-height: 1.45"><b style="color: {INK}; font-size: 14px">FOOD ALLERGY OR INTOLERANCE?</b><br>If you have a food allergy, intolerance, or coeliac disease – please speak to the staff about the ingredients in your food and drink before you order. Thank you.</p>
 <p style="margin: 0; font-family: Vazirmatn, sans-serif; direction: rtl; font-size: 11.5px; line-height: 1.7"><b style="color: {INK}; font-size: 13px">حساسیت یا عدم تحمل غذایی؟</b><br>اگر حساسیت یا عدم تحمل غذایی یا بیماری سلیاک دارید، لطفاً پیش از سفارش دربارهٔ مواد غذا و نوشیدنی با کارکنان ما صحبت کنید. سپاسگزاریم.</p>
 </div>''')
