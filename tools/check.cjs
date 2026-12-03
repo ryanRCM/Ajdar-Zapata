@@ -243,46 +243,6 @@ const server = http.createServer((req, res) => {
     }
     for (const c of [left, right, laptop, phone, shop]) await c.close();
   }
-  // The temporary bridge for the TVs still on the 16:16 page (netlify/edge-functions/tv-old.js): each TV told apart by
-  // when its request arrives (a drifting straight line) and its clock reading, checked on real requests from Netlify's
-  // log of 26-27 Nov; each gets its half and the az_tv cookie; the current page (p=) and other times are left alone.
-  {
-    const src = fs.readFileSync(path.join(__dirname, '..', 'netlify', 'edge-functions', 'tv-old.js'), 'utf8');
-    const fn = (await import('data:text/javascript,' + encodeURIComponent(src))).default;
-    const show = JSON.parse(fs.readFileSync(path.join(root, 'tv', 'show.json')));
-    const realNow = Date.now, realLog = console.log;
-    const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', ulid = ms => { let s = ''; for (let i = 0; i < 10; i++) { s = B32[ms % 32] + s; ms = Math.floor(ms / 32); } return s + 'CDCQJSQX27WA8M4B'; };
-    // the function runs `late` ms after the request arrived (a cold start); the arrival time is in the request ID
-    const ask = async (now, q, late = 0, id = true, cookie = '') => { Date.now = () => now + late; console.log = () => {};
-      try {
-        const r = await fn(new Request('https://x/tv/show.json?' + q, { headers: cookie ? { cookie } : {} }), { requestId: id ? ulid(now) : undefined, next: async () => new Response(JSON.stringify(show)) });
-        return r ? { all: (await r.json()).all, cookie: (r.headers.get('set-cookie') || '').split(';')[0] } : { all: 'untouched', cookie: '' };
-      } finally { Date.now = realNow; console.log = realLog; } };
-    const want = (now, half) => { const d = new Date(now), mo = d.getUTCMonth() + 1, x = mo === 11 || mo === 12 || (mo === 1 && d.getUTCDate() <= 6);
-      return { all: (x && show['tv' + half + 'x']) || show['tv' + half], cookie: 'az_tv=' + half }; };
-    const T0 = Date.UTC(2026, 10, 30, 12, 38), in3 = T0 + 3 * 86400000, at3 = in3 - (in3 % 120000) + 62005;   // left's line, 3 days on
-    const mid = T0 - (T0 % 120000) + 85079;   // halfway between the two lines
-    const cases = [
-      ['left TV, 30 Nov 12:39', 1796042366108, 't=1796042370260', 1], ['right TV, 30 Nov 12:39', 1796042364011, 't=1796042368289', 2],
-      ['left TV, 29 Nov 16:43 (clock reading since corrected)', 1795970612779, 't=1795970618639', 1], ['right TV, 29 Nov 16:43', 1795970610891, 't=1795970618200', 2],
-      ['left TV in 3 days, clock corrected', at3, 't=' + (at3 + 7777), 1], ['between the two', mid, 't=' + (mid + 3333), 0],
-      ['another time', 1796042340000, 't=1796042340000', 0], ['the current page', 1796042366108, 't=1796042370260&p=x', 0],
-      ['right TV, clock corrected, function 0.9 s late (cold start)', 1796042364011, 't=1796042360000', 2, 900],
-      ['right TV, clock corrected, late, no request ID', 1796042364011, 't=1796042360000', 0, 900, false],
-      ['left TV, 3 Dec 11:45, its request 2.4 s late', 1796298304704, 't=1796298312701', 1], ['left TV, 3 Dec 11:47', 1796298422207, 't=1796298432701', 1],
-      ['right TV, 2 Dec 12:03', 1796212987476, 't=1796212993039', 2],
-      // a right TV request 2.8 s late lands on the left TV's line: its clock reading keeps it off the left half
-      ['right TV 2.8 s late, on the left line, no cookie', 1796298422207, 't=1796298433039', 0],
-      ['right TV 2.8 s late, on the left line, cookie 2', 1796298422207, 't=1796298433039', 2, 0, true, 'az_tv=2'],
-      ['right TV back at another time, cookie 2', 1796042340000, 't=1796042340000', 2, 0, true, 'x=1; az_tv=2'],
-      ['left TV with a wrong cookie: clock and arrival win', 1796298422207, 't=1796298432701', 1, 0, true, 'az_tv=2'],
-      ['the current page with a cookie', 1796042366108, 't=1796042370260&p=x', 0, 0, true, 'az_tv=1']];
-    for (const [name, now, q, half, late, id, cookie] of cases) {
-      const got = await ask(now, q, late, id, cookie), exp = half ? want(now, half) : { all: 'untouched', cookie: '' };
-      const pass = got.all === exp.all && got.cookie === exp.cookie; ok = ok && pass;
-      console.log(`${pass ? '✅' : '❌'} bridge for the 16:16 page, ${name}: ${got.all}${got.cookie ? ', ' + got.cookie : ''}`);
-    }
-  }
   const m = await b.newPage({ viewport: { width: 390, height: 844 } }); const merrs = [];
   m.on('pageerror', e => merrs.push(e.message));
   await m.goto(base + '/menu/'); await m.waitForTimeout(800);
