@@ -84,7 +84,7 @@ def check():
     except FileNotFoundError as e: bad.append(f'leaflet not built: {e.filename}')
     # 1b2. the black booklet (tools/alt-booklet.py, 4 Dec 2026): A5, 8 pages in the look of Ryan's cover: every item with
     #      its Persian name, price and ingredients in English and Persian, sauces, drinks, the allergy notice (exactly the
-    #      shop's FSA sign), the shop's loyalty card word for word (cover and back page), the address and 020 8259 4026 only
+    #      shop's FSA sign), the shop's loyalty card word for word on the cover, the address and 020 8259 4026 only
     try:
         bl = rd('menu/alt/booklet.html')
         rows = re.findall(r'<div class="r"><span class="n">(\d+)</span><div class="b"><div class="l1"><span class="t">(.*?)</span><span class="f">(.*?)</span><span class="p">(.*?)</span></div>(?:<div class="ds"><div class="d">(.*?)</div><div class="dfa">(.*?)</div></div>)?</div></div>', bl)
@@ -101,11 +101,11 @@ def check():
         if PHONE not in ft or '864 HIGH ROAD, LONDON N12 9RH' not in ft or '07773' in bl: bad.append('black booklet: needs the address and 020 8259 4026 only')
         offer = re.search(r"^OFFER = (\{.*\})$", rd('tools/leaflet.py'), re.M); offer = ast.literal_eval(offer.group(1)) if offer else {}
         words = [w for v in [offer.get('title', '')] + offer.get('lines', []) + [offer.get('big', '')] for w in v.split(' · ') if w]
-        cover, back = re.search(r'<section class="page front">(.*?)</section>', bl, re.S), re.search(r'<section class="page backc">(.*?)</section>', bl, re.S)
-        for name, part in (('cover', cover), ('loyalty page', back)):
-            t = ' '.join(U(re.sub(r'<[^>]+>', ' ', part.group(1) if part else '')).split())
-            for w in words:
-                if w not in t: bad.append(f'black booklet {name}: the loyalty card is missing "{w}"')
+        cover = re.search(r'<section class="page front">(.*?)</section>', bl, re.S)
+        t = ' '.join(U(re.sub(r'<[^>]+>', ' ', cover.group(1) if cover else '')).split())
+        for w in words:
+            if w not in t: bad.append(f'black booklet cover: the loyalty card is missing "{w}"')
+        if PHONE not in t or '864 HIGH ROAD, LONDON N12 9RH' not in t: bad.append('black booklet cover: needs the address and 020 8259 4026')
         if not words: bad.append('black booklet: could not read the loyalty card words from tools/leaflet.py')
         if ALLERGY_EN not in U(bl) or ALLERGY_FA not in U(bl): bad.append('black booklet: the allergy notice must be exactly the FSA sign, English and Persian')
     except FileNotFoundError as e: bad.append(f'black booklet not built: {e.filename}')

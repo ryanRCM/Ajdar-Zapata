@@ -3,7 +3,7 @@
 # "update it with everything"). Stops at the first failure.
 #   bash tools/build-all.sh          # everything, about 10 minutes (the TV pictures take 5)
 #   bash tools/build-all.sh --quick  # skip the TV pictures and the TV check (to look at the A4 and panels first)
-# Then: publish menu/a4/*.dc.html to Ryan's "Ajdar Zapata A4 Menu" artifact, menu/leaflet/*.dc.html to "Ajdar Zapata Leaflet" and menu/chef/Main.dc.html to "Ajdar Zapata Chef Sheet", send Ryan the PDFs (A4, leaflet, black booklet menu/Ajdar_Zapata_Booklet_A5_Black.pdf and its _print_A4, menu/Ajdar_Zapata_TV_Board.pdf),
+# Then: publish menu/a4/*.dc.html to Ryan's "Ajdar Zapata A4 Menu" artifact, menu/leaflet/*.dc.html to "Ajdar Zapata Leaflet" and menu/chef/Main.dc.html to "Ajdar Zapata Chef Sheet", send Ryan the PDFs (A4, leaflet, black booklet print version menu/Ajdar_Zapata_Booklet_A5_Black_print_A4.pdf, menu/Ajdar_Zapata_TV_Board.pdf),
 # commit, push to main (that puts it on the shop TVs), check Netlify, update HANDOFF.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."

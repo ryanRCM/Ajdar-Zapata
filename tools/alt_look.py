@@ -54,6 +54,29 @@ def frame(out, address_rule=True):
     Image.fromarray(out_a.clip(0, 255).astype(np.uint8)).resize((W * 2, H * 2), Image.LANCZOS).save(out, optimize=True)
 
 
+INSIDE = (67, 72, 987, 1326)    # the picture inside the frame, above the rule over the address (picture px)
+
+
+def inside(out):
+    """The cover's picture inside its frame (INSIDE): the title, the sombrero man, MENU, the food and the rays, without
+    the frame (the two top corner diamonds that reach into it are blacked out), fading to nothing at the bottom and the
+    sides, so it can be shown a little smaller inside the frame with room under it (Ryan, 4 Dec 2026: the loyalty card on
+    the cover)."""
+    picture()
+    if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(PICTURE): return
+    import numpy as np
+    from PIL import Image
+    x0, y0, x1, y1 = INSIDE
+    a = np.asarray(Image.open(PICTURE).convert('RGB'))[y0:y1, x0:x1].copy()
+    a[:93 - y0, :93 - x0] = 0; a[:93 - y0, 961 - x0:] = 0                       # the top corner diamonds
+    h, w = a.shape[:2]
+    alpha = np.ones((h, w), np.float32)
+    ramp = lambda n: np.linspace(0, 1, n, dtype=np.float32)
+    alpha[-90:] *= ramp(90)[::-1][:, None]                                         # fade out at the bottom
+    alpha[:, :28] *= ramp(28)[None, :]; alpha[:, -28:] *= ramp(28)[::-1][None, :]  # and at the sides
+    Image.fromarray(np.dstack([a, (alpha * 255).astype(np.uint8)])).save(out, optimize=True)
+
+
 def plate(w, h=34, r=9, edge=2.6, fill='#0b0603', stroke=ORANGE):
     """A label like the cover's ("GIANT DONER"): black, orange double edge, scooped corners (or any fill and edge)."""
     def path(i, r):

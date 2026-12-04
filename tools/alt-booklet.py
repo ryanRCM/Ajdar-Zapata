@@ -2,19 +2,20 @@
 Ryan, 4 Dec 2026: 15:59 "put that on a5 leaflet the stamp adverts the phone number next page is menu with this design";
 17:17 "Make sure it has the ingredients ... the stamp thing a bit bigger and a bit more personalized, and contrasts ...
 ingredients both in Persian and English ... the pictures of the items a bit bigger ... really get attached to the eyes
-of our customers"; then, asked how (all that can't fit on one A5 side), he chose "A5 booklet, 8 pages".
-  1      his cover (menu/Ajdar_Zapata_Menu_Cover.pdf) as he made it, placed as on his PDF; in the free corners either side
-         of the corn the shop's loyalty card word for word (the orange leaflet's OFFER): a round orange stamp with the
-         shop's name on its ring, and an orange label with how to earn stamps; 020 8259 4026 added to his address line
-  2-7    the whole menu: numbers, names, Persian, prices, ingredients in English and Persian, sauces, drinks, then the
-         food allergy notice (exactly the shop's FSA sign, as on the A4 and the TVs), in the cover's own frame, each
-         food section under big photos (the ones the TV board uses for it)
-  8      the loyalty card in full (five stamps to a free shawarma, the card's words), the logo, address and phone
+of our customers"; asked how (all that can't fit on one A5 side), he chose "A5 booklet, 8 pages"; 17:37 "put the loyalty
+card on the first page ... the cover page ... I didn't mean just take up a whole last page", and only the print version.
+  1      his cover (menu/Ajdar_Zapata_Menu_Cover.pdf): its own frame, his picture inside it a little smaller (all of it:
+         title, sombrero man, MENU, doner, burger, corn), under it the shop's loyalty card word for word (the orange
+         leaflet's OFFER: the shop's name, five stamps to a free shawarma, how to earn them), then his address line with
+         020 8259 4026 added
+  2-8    the whole menu: numbers, names, Persian, prices, ingredients in English and Persian, sauces, drinks, then the
+         food allergy notice (exactly the shop's FSA sign, as on the A4 and the TVs), in the cover's own frame, each page
+         under big photos (the ones the TV board uses)
     python3 tools/alt-booklet.py && node tools/alt-pdf.cjs booklet
-      -> menu/Ajdar_Zapata_Booklet_A5_Black.pdf (pages in order, for a print shop or the screen)
-         menu/Ajdar_Zapata_Booklet_A5_Black_print_A4.pdf (2 A4 sheets, both sides, flip on the short edge, fold, nest)
-Writes menu/alt/booklet.html. The menu's text size is one number, --k, that tools/alt-pdf.cjs sets as large as the six
-menu pages allow (the same on all six). tools/menu-check.py checks it word for word.
+      -> menu/Ajdar_Zapata_Booklet_A5_Black_print_A4.pdf (what Ryan prints: 2 A4 sheets, both sides, flip on the short
+         edge, sheet 2 inside sheet 1, fold) and menu/Ajdar_Zapata_Booklet_A5_Black.pdf (the pages in order)
+Writes menu/alt/booklet.html. The menu's text size is one number, --k, that tools/alt-pdf.cjs sets as large as the seven
+menu pages allow (the same on all seven). tools/menu-check.py checks it word for word.
 """
 import ast, html, os, runpy, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -46,23 +47,24 @@ earn = OFFER['lines'][0].split(' · ')                                # £10 = 1
 big1, big2 = OFFER['big'].split(' · ')                               # 5 STAMPS · 1 FREE SHAWARMA
 free, food = big2.rsplit(' ', 1)                                     # 1 FREE · SHAWARMA
 
-# ── 1. the cover: in it (picture px, measured 4 Dec 2026) the free corners by the corn and the address line
-SEAL = (716, 1058, 980, 1322)                                        # right of the corn, under the burger
-seal = (f'<div class="seal" style="{at(*SEAL)}"><svg viewBox="0 0 140 140" aria-hidden="true"><defs>'
-        '<radialGradient id="sg" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#FFA024"/><stop offset="1" stop-color="#F27A00"/></radialGradient>'
-        '<path id="ring" d="M70,70 m-53,0 a53,53 0 1,1 106,0 a53,53 0 1,1 -106,0"/></defs>'
-        '<circle cx="70" cy="70" r="68" fill="url(#sg)" stroke="#120700" stroke-width="1.6"/>'
-        '<circle cx="70" cy="70" r="63.5" fill="none" stroke="#120700" stroke-width="2.2"/>'
-        '<circle cx="70" cy="70" r="44" fill="none" stroke="#120700" stroke-width="1.4" stroke-dasharray="3.2 2.6"/>'
-        f'<text class="rt"><textPath href="#ring" startOffset="0" textLength="327" lengthAdjust="spacing">AJDAR ZAPATA ✦ {e(title1)} ✦ {e(title2)} ✦ </textPath></text></svg>'
-        f'<div class="sc"><b>{e(big1)}</b><i></i><span>{e(free)}</span><b class="big">{e(food)}</b></div></div>')
-LEFT = (68, 1102, 262, 1318)
-label = (f'<div class="lab" style="{at(*LEFT)}">{L.plate(round((LEFT[2] - LEFT[0]) * S), round((LEFT[3] - LEFT[1]) * S), r=11, edge=2.2, fill="url(#lg)", stroke="#120700")}'
-         '<div class="li">' + ''.join(f'<span><big>{e(a)}</big>{e(" = " + b)}</span>' for a, b in (x.split(' = ') for x in earn[:2]))
-         + f'<i></i><em>{e(earn[2])}</em></div></div>')
-front = f'<section class="page front">{cv(rel(L.PICTURE))}{seal}{label}{addr((100, 1337, 955, 1395))}</section>'
+# ── 1. the cover: his picture a little smaller inside its own frame, the loyalty card under it, the address and phone
+L.inside('menu/alt/cover-inside.png')
+SI = 0.84                                                            # his picture at 84%: room for the card under it
+ix0, iy0, ix1, iy1 = L.INSIDE
+iw, ih, icx, itop = (ix1 - ix0) * S * SI, (iy1 - iy0) * S * SI, X + (ix0 + ix1) / 2 * S, Y + iy0 * S
+CARD_W, CARD_H = 456, 102
+card_top = Y + 1328 * S - 6 - CARD_H                                 # just over the rule above the address line
+stamps = ''.join(f'<span class="st"><i>{i}</i></span>' for i in range(1, 6))
+card = (f'<div class="lc" style="left:{icx - CARD_W / 2:.2f}px;top:{card_top:.2f}px;width:{CARD_W}px;height:{CARD_H}px">{L.plate(CARD_W, CARD_H, r=12, edge=2.6)}'
+        f'<div class="lci"><div class="lcl"><small class="who">AJDAR ZAPATA</small><b>{e(title1).replace(" ", "<br>")}</b><small>{e(title2)}</small></div>'
+        f'<div class="lcm"><div class="row5">{stamps}<span class="to"></span><span class="prize"><img src="{M2("shawarma-wraps")}" alt=""></span></div>'
+        f'<b class="win">{e(big1)}<i></i>{e(big2)}</b></div>'
+        f'<div class="lcr"><span>{e(earn[0])}</span><span>{e(earn[1])}</span><em>{e(earn[2])}</em></div></div></div>')
+front = (f'<section class="page front">{cv("frame-rule.png")}'
+         f'<img class="ins" src="cover-inside.png" style="left:{icx - iw / 2:.2f}px;top:{itop:.2f}px;width:{iw:.2f}px;height:{ih:.2f}px" alt="">'
+         f'{card}{addr((100, 1337, 955, 1395))}</section>')
 
-# ── 2-7. the menu
+# ── 2-8. the menu
 HERO = {   # the TV board's photos (site/monitor-1/deco.js) and the starters' fries (tools/leaflet.py), arranged big
     'STARTERS & SIDES': [(rel('menu/leaflet/pics/fries.jpg'), 'fr', 'left:50%;top:5%;height:90%;transform:translateX(-50%) rotate(-3deg)')],
     'SANDWICHES': [(M2('chicken-salami-baguette'), '', 'left:1%;top:4%;width:48%;transform:rotate(-8deg)'),
@@ -76,12 +78,11 @@ HERO = {   # the TV board's photos (site/monitor-1/deco.js) and the starters' fr
     'HOT DOGS': [(M2('salami-sub'), '', 'left:50%;top:6%;height:88%;transform:translateX(-50%) rotate(-3deg)')],
     'SAUCE SELECTION': [(M2('sauce-garlic-dill'), '', 'left:30%;top:4%;height:92%'), (M2('sauce-spicy-chilli'), '', 'left:52%;top:4%;height:92%')],
 }
-PLAN = [['STARTERS & SIDES'], ['SANDWICHES'], ['BURGERS'], ['DONER BAGUETTES', 'DONER PLATTERS'], ['SHAWARMA', 'HOT DOGS'], ['SAUCE SELECTION', 'DRINKS', 'ALLERGY']]
+PLAN = [['STARTERS & SIDES'], ['SANDWICHES'], ['BURGERS'], ['DONER BAGUETTES'], ['DONER PLATTERS', 'SHAWARMA'], ['HOT DOGS'], ['SAUCE SELECTION', 'DRINKS', 'ALLERGY']]
 # one picture area at the top of each menu page, as tall as the page can spare; two sections share theirs
-TOP = [(128, HERO['STARTERS & SIDES']), (128, HERO['SANDWICHES']), (128, HERO['BURGERS']),
-       (100, [(M2('doner-meat'), 'fr', 'left:17%;top:5%;height:90%;transform:rotate(-4deg)'), (M2('doner-platter'), '', 'right:11%;top:0;height:100%;transform:rotate(3deg)')]),
-       (84, [(M2('shawarma-wraps'), '', 'left:9%;top:0;height:100%;transform:rotate(-5deg)'), (M2('salami-sub'), '', 'right:1%;top:17%;width:55%;transform:rotate(4deg)')]),
-       (80, HERO['SAUCE SELECTION'])]
+TOP = [(128, HERO['STARTERS & SIDES']), (128, HERO['SANDWICHES']), (128, HERO['BURGERS']), (128, HERO['DONER BAGUETTES']),
+       (96, [(M2('doner-platter'), '', 'left:9%;top:0;height:100%;transform:rotate(-3deg)'), (M2('shawarma-wraps'), '', 'right:13%;top:0;height:100%;transform:rotate(4deg)')]),
+       (128, HERO['HOT DOGS']), (76, HERO['SAUCE SELECTION'])]
 assert sorted(t for p in PLAN for t in p if t in secs) == sorted(secs), 'a section of the list is missing from the booklet'
 CW = 467
 
@@ -112,17 +113,6 @@ def section(t):
 def menu_page(i, ts):
     return f'<section class="page menu">{cv("frame-leaflet.png")}<div class="in">{hero(*TOP[i])}' + ''.join(section(t) for t in ts) + '</div></section>'
 
-# ── 8. the loyalty card in full
-stamps = ''.join(f'<span class="st"><i>{i}</i></span>' for i in range(1, 6))
-back = (f'<section class="page backc">{cv("frame-rule.png")}<div class="rays"></div><div class="bc">'
-        f'<img class="logo" src="{rel("menu/a4/logo.png")}" alt="Ajdar Zapata Sandwich">'
-        f'<div class="card">{L.plate(CW, 476, r=14, edge=3)}<div class="ci">'
-        f'<small class="who">AJDAR ZAPATA</small><b class="lt">{e(title1)}</b><small>{e(title2)}</small>'
-        f'<div class="row5">{stamps}<span class="to"></span><span class="prize"><img src="{M2("shawarma-wraps")}" alt=""></span></div>'
-        f'<b class="win">{e(big1)}<i></i>{e(big2)}</b>'
-        f'<div class="earn"><span>{e(earn[0])}</span><span>{e(earn[1])}</span></div><em>{e(earn[2])}</em>'
-        f'</div></div></div>{addr((100, 1337, 955, 1395))}</section>')
-
 k = lambda px: f'calc(var(--k) * {px}px)'
 O, D, LB, C, SF, INK = L.ORANGE, L.DEEP, L.LABEL, L.CREAM, L.SOFT, L.INK
 BC = "'Barlow Condensed ExtraBold', 'Barlow Condensed', sans-serif"
@@ -138,24 +128,30 @@ body {{ background: #444 }}
 .addr {{ position: absolute; background: {INK}; display: flex; align-items: center; justify-content: center; gap: 8px;
   font: 800 14.6px/1 'Roboto Slab', serif; color: {C}; letter-spacing: .25px; white-space: nowrap }}
 .addr span, .addr em {{ color: {O}; font-style: normal }}
-/* 1 · the cover's stamp and label: orange, black ink, so they stand out of the dark picture */
-.seal {{ position: absolute; transform: rotate(-9deg); filter: drop-shadow(0 0 7px rgba(249,138,3,.75)) drop-shadow(0 3px 5px rgba(0,0,0,.7)) }}
-.seal svg {{ position: absolute; inset: 0; width: 100%; height: 100% }}
-.seal .rt {{ font: 400 9.6px Rye, serif; fill: #120700 }}
-.sc {{ position: absolute; inset: 21%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #120700 }}
-.sc b {{ font: 400 11px/1 Rye, serif }}
-.sc i {{ width: 6px; height: 6px; background: #120700; transform: rotate(45deg); margin: 4px 0 3px }}
-.sc span {{ font: 900 13px/1.05 'Roboto Slab', serif }}
-.sc b.big {{ font-size: 10.6px; margin-top: 2px }}
-.lab {{ position: absolute; filter: drop-shadow(0 0 7px rgba(249,138,3,.7)) drop-shadow(0 3px 5px rgba(0,0,0,.7)) }}
-.lab .pl {{ position: absolute; left: 0; top: 0 }}
-.li {{ position: absolute; inset: 8px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #120700 }}
-.li span {{ display: flex; flex-direction: column; align-items: center; font: 900 13px/1.05 {BC9}; letter-spacing: .2px }}
-.li span + span {{ margin-top: 3px }}
-.li big {{ font: 900 21px/1 'Roboto Slab', serif; letter-spacing: -.2px }}
-.li i {{ width: 64%; height: 1.2px; background: #120700; margin: 5px 0 4px }}
-.li em {{ font: 800 10px/1.1 {BC}; font-style: normal; letter-spacing: .3px }}
-/* 2-7 · the menu */
+/* 1 · the cover: his picture, the loyalty card under it */
+.ins {{ position: absolute; display: block }}
+.lc {{ position: absolute; filter: drop-shadow(0 0 9px rgba(249,138,3,.6)) }}
+.lc .pl {{ position: absolute; left: 0; top: 0 }}
+.lci {{ position: absolute; inset: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: center }}
+.lcl {{ width: 108px; display: flex; flex-direction: column; align-items: center }}
+.lcl small {{ font: 800 7.4px/1 'Roboto Slab', serif; color: {C}; letter-spacing: 1.6px; margin-top: 4px }}
+.lcl small.who {{ color: {O}; letter-spacing: 2px; margin: 0 0 4px }}
+.lcl b {{ font: 400 19px/.98 Rye, serif; color: {D}; -webkit-text-stroke: .5px {D}; text-shadow: 0 0 9px rgba(249,138,3,.45) }}
+.lcm {{ display: flex; flex-direction: column; align-items: center; gap: 7px }}
+.row5 {{ display: flex; align-items: center; gap: 4px }}
+.st {{ width: 24px; height: 24px; border-radius: 50%; border: 1.6px dashed {O}; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 6px rgba(249,138,3,.25) }}
+.st i {{ font: 400 11px/1 Rye, serif; font-style: normal; color: rgba(249,138,3,.7) }}
+.to {{ width: 0; height: 0; border-left: 8px solid {O}; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin: 0 1px 0 2px }}
+.prize {{ width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFD27A, {O} 55%, #D9530A); box-shadow: 0 0 0 2px #0b0603, 0 0 0 3.2px {O}, 0 0 10px rgba(249,138,3,.7);
+  display: flex; align-items: center; justify-content: center; overflow: hidden }}
+.prize img {{ width: 90%; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)) }}
+.lcm b.win {{ font: 400 10px/1 Rye, serif; color: {C}; display: flex; align-items: center; gap: 6px; white-space: nowrap }}
+.lcm b.win i {{ width: 6px; height: 6px; background: {O}; transform: rotate(45deg) }}
+.lcr {{ width: 112px; display: flex; flex-direction: column; align-items: center; gap: 5px }}
+.lcr span {{ font: 900 13.4px/1 {BC9}; color: #120700; background: linear-gradient(180deg, #FFC75A, {O} 60%, #E2560A); padding: 4px 8px 3px; border-radius: 5px;
+  box-shadow: 0 0 0 1.4px #0b0603, 0 0 0 2.4px {O}; letter-spacing: .3px; white-space: nowrap }}
+.lcr em {{ font: 800 8.6px/1 {BC}; font-style: normal; color: {O}; letter-spacing: 1.2px; margin-top: 1px; white-space: nowrap }}
+/* 2-8 · the menu */
 .in {{ position: absolute; left: 46px; right: 46px; top: 61px; bottom: 71px; display: flex; flex-direction: column; justify-content: space-evenly; gap: {k(8)} }}
 .hero {{ position: relative; flex: none; width: 100%; isolation: isolate; margin-bottom: {k(4)} }}
 .hero::before {{ content: ''; position: absolute; inset: -8px -10px; z-index: -1;
@@ -196,34 +192,9 @@ body {{ background: #444 }}
 .al p b {{ display: block; font: 900 {k(11)}/1.25 'Roboto Slab', serif; color: {O}; margin-bottom: {k(3)} }}
 .al p.fa {{ font: 700 {k(9.6)}/1.65 Vazirmatn, sans-serif; direction: rtl; text-align: right }}
 .al p.fa b {{ font: 900 {k(11)}/1.4 Vazirmatn, sans-serif }}
-/* 8 · the loyalty card */
-.backc .rays {{ position: absolute; left: 0; right: 0; top: 0; height: 100%;
-  background: repeating-conic-gradient(from 3deg at 50% 46%, rgba(249,138,3,.30) 0deg 1.3deg, transparent 1.3deg 9deg);
-  -webkit-mask-image: radial-gradient(circle at 50% 46%, transparent 0 120px, #000 160px, rgba(0,0,0,.4) 250px, transparent 330px) }}
-.bc {{ position: absolute; left: 46px; right: 46px; top: 60px; bottom: 104px; display: flex; flex-direction: column; align-items: center; justify-content: space-between }}
-.logo {{ height: 118px; display: block }}
-.card {{ position: relative; width: {CW}px; height: 476px; filter: drop-shadow(0 0 12px rgba(249,138,3,.45)) }}
-.card .pl {{ position: absolute; left: 0; top: 0 }}
-.ci {{ position: absolute; inset: 26px 18px 26px; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center }}
-.ci small {{ font: 800 13px/1 'Roboto Slab', serif; color: {C}; letter-spacing: 4px }}
-.ci small.who {{ color: {O}; letter-spacing: 5px; font-size: 12px }}
-.ci b.lt {{ font: 400 42px/1 Rye, serif; color: {D}; -webkit-text-stroke: .8px {D}; text-shadow: 0 0 14px rgba(249,138,3,.45) }}
-.row5 {{ display: flex; align-items: center; gap: 9px }}
-.st {{ width: 50px; height: 50px; border-radius: 50%; border: 2.2px dashed {O}; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 10px rgba(249,138,3,.25) }}
-.st i {{ font: 400 19px/1 Rye, serif; font-style: normal; color: rgba(249,138,3,.55) }}
-.to {{ width: 0; height: 0; border-left: 13px solid {O}; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin: 0 2px 0 3px }}
-.prize {{ width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFD27A, {O} 55%, #D9530A); box-shadow: 0 0 0 3px #0b0603, 0 0 0 4.5px {O}, 0 0 18px rgba(249,138,3,.7);
-  display: flex; align-items: center; justify-content: center; overflow: hidden }}
-.prize img {{ width: 88%; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)) }}
-.ci b.win {{ font: 400 21px/1.1 Rye, serif; color: {C}; display: flex; align-items: center; gap: 12px }}
-.ci b.win i {{ width: 9px; height: 9px; background: {O}; transform: rotate(45deg) }}
-.earn {{ display: flex; gap: 12px }}
-.earn span {{ font: 900 24px/1 {BC9}; color: #120700; background: linear-gradient(180deg, #FFC75A, {O} 60%, #E2560A); padding: 9px 16px 8px; border-radius: 8px;
-  box-shadow: 0 0 0 2px #0b0603, 0 0 0 3.4px {O}, 0 0 12px rgba(249,138,3,.5); letter-spacing: .4px }}
-.ci em {{ font: 800 16px/1 {BC}; font-style: normal; color: {O}; letter-spacing: 2.4px }}
 """
 
-pages = [front] + [menu_page(i, p) for i, p in enumerate(PLAN)] + [back]
+pages = [front] + [menu_page(i, p) for i, p in enumerate(PLAN)]
 doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ajdar Zapata · Menu booklet</title>{L.FONTS}'
        f'<style>{CSS}</style></head><body>'
        f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">'
