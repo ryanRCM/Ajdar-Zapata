@@ -1,6 +1,6 @@
-"""The look of Ryan's cover (menu/Ajdar_Zapata_Menu_Cover.pdf, 4 Dec 2026), for tools/alt-booklet.py (the A5 booklet
-in this look, and anything else made in it later): its colours, its picture, its own frame cut out of the picture,
-a label like its "GIANT DONER" ones, and impose() for printing the booklet on A4.
+"""The look of Ryan's cover (menu/Ajdar_Zapata_Menu_Cover.pdf, 4 Dec 2026), for tools/alt-leaflet.py (the A5 leaflet
+in this look, and anything else made in it later): its colours, its picture, its own frame cut out of the picture, the
+picture inside the frame alone, a label like its "GIANT DONER" ones, and impose() for printing A5 on A4.
 
 The cover is one picture (1054 x 1492 px) placed on an A4 page filled with #070605, 9 pt in from the sides and
 12.36 pt from the top and bottom; every page in this look places its picture or frame the same way (place()).
@@ -72,7 +72,7 @@ def inside(out):
     h, w = a.shape[:2]
     alpha = np.ones((h, w), np.float32)
     ramp = lambda n: np.linspace(0, 1, n, dtype=np.float32)
-    alpha[-90:] *= ramp(90)[::-1][:, None]                                         # fade out at the bottom
+    alpha[-32:] *= ramp(32)[::-1][:, None]                                         # fade out at the bottom, under the corn's label
     alpha[:, :28] *= ramp(28)[None, :]; alpha[:, -28:] *= ramp(28)[::-1][None, :]  # and at the sides
     Image.fromarray(np.dstack([a, (alpha * 255).astype(np.uint8)])).save(out, optimize=True)
 
@@ -90,15 +90,18 @@ def plate(w, h=34, r=9, edge=2.6, fill='#0b0603', stroke=ORANGE):
 
 
 def impose(src, out):
-    """The 8 A5 pages of src as a booklet on 2 A4 sheets (landscape, two pages side by side), in the order a printer
-    prints them: sheet 1 [8|1] and on its back [2|7], sheet 2 [6|3] and [4|5]. Print both sides, flip on the short
-    edge, put sheet 2 inside sheet 1, fold, staple."""
+    """The A5 pages of src on A4 sheets (landscape, two side by side), to print on both sides, flipping on the short edge.
+    Two pages (a leaflet): each side twice, [1|1] and on its back [2|2], so each sheet is cut in half into two leaflets.
+    Eight pages (a booklet): in the order a printer prints them, sheet 1 [8|1] and [2|7], sheet 2 [6|3] and [4|5]; put
+    sheet 2 inside sheet 1, fold, staple."""
     from pypdf import PdfReader, PdfWriter, Transformation, PageObject
-    r = PdfReader(src); assert len(r.pages) == 8, f'{src}: {len(r.pages)} pages, not 8'
+    r = PdfReader(src)
+    sheets = {2: ((1, 1), (2, 2)), 8: ((8, 1), (2, 7), (6, 3), (4, 5))}.get(len(r.pages))
+    assert sheets, f'{src}: {len(r.pages)} pages, not 2 or 8'
     W, H = 841.89, 595.28
     pw, ph = float(r.pages[0].mediabox.width), float(r.pages[0].mediabox.height)
     w = PdfWriter()
-    for a, b in ((8, 1), (2, 7), (6, 3), (4, 5)):
+    for a, b in sheets:
         sheet = PageObject.create_blank_page(width=W, height=H)
         for i, n in enumerate((a, b)):
             sheet.merge_transformed_page(r.pages[n - 1], Transformation().translate((W - 2 * pw) / 2 + i * pw, (H - ph) / 2))

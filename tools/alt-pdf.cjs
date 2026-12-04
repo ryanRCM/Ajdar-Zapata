@@ -1,13 +1,15 @@
-// The black booklet in the look of Ryan's cover (menu/alt/booklet.html, made by tools/alt-booklet.py) to PDF:
-//   node tools/alt-pdf.cjs booklet  ->  menu/Ajdar_Zapata_Booklet_A5_Black.pdf (8 A5 pages in order) and
-//                                       menu/Ajdar_Zapata_Booklet_A5_Black_print_A4.pdf (the same on 2 A4 sheets, to print and fold)
-// First it finds the biggest text size (--k) at which all seven menu pages fit (nothing past the frame, nothing off a
-// line), the same size on all seven; a page with room to spare gets it spread between its rows (--rp). Both are written
-// back into the HTML. It also checks that nothing on the cover's loyalty card or in the address lines runs out of its box. Fonts: Rye, Roboto Slab, Barlow (Condensed), Vazirmatn (Google Fonts; in a Claude
-// sandbox install them locally, HANDOFF.md).
+// The black leaflet in the look of Ryan's cover (menu/alt/leaflet.html, made by tools/alt-leaflet.py) to PDF:
+//   node tools/alt-pdf.cjs leaflet  ->  menu/Ajdar_Zapata_Leaflet_A5_Black_print_A4.pdf (two leaflets on each A4 sheet:
+//                                       print both sides, flip on the short edge, cut in half) and
+//                                       menu/Ajdar_Zapata_Leaflet_A5_Black.pdf (the two A5 sides)
+// First it finds the biggest text size (--k) at which the back fits (nothing past the frame, nothing off a line), the
+// same in both columns; a column with room to spare gets it spread between its rows (--rp). Both are written back into
+// the HTML. It also checks that nothing on the cover's loyalty card or in the address line runs out of its box.
+// Fonts: Rye, Roboto Slab, Barlow (Condensed), Vazirmatn (Google Fonts; in a Claude sandbox install them locally,
+// HANDOFF.md).
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
-const KIND = { booklet: { html: 'menu/alt/booklet.html', mm: ['148mm', '210mm'], vp: [559, 794], box: 'in', out: 'menu/Ajdar_Zapata_Booklet_A5_Black.pdf',
-  print: 'menu/Ajdar_Zapata_Booklet_A5_Black_print_A4.pdf' } }[process.argv[2] || 'booklet'];
+const KIND = { leaflet: { html: 'menu/alt/leaflet.html', mm: ['148mm', '210mm'], vp: [559, 794], box: 'col', out: 'menu/Ajdar_Zapata_Leaflet_A5_Black.pdf',
+  print: 'menu/Ajdar_Zapata_Leaflet_A5_Black_print_A4.pdf' } }[process.argv[2] || 'leaflet'];
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: KIND.vp[0], height: KIND.vp[1] } });
   await p.goto('file://' + path.resolve(KIND.html), { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
@@ -26,7 +28,7 @@ const KIND = { booklet: { html: 'menu/alt/booklet.html', mm: ['148mm', '210mm'],
   r = await look(k);
   const rp = r.map(x => Math.max(0, Math.floor(x.spare * 2 / 3 / (2 * x.rows) * 10) / 10)); r = await look(k, rp);
   // the front of the leaflet: nothing of the offer or the address line runs out of its box
-  const front = await p.evaluate(() => [...document.querySelectorAll('.front .lci, .front .lcl, .front .lcm, .front .lcr, .addr')].map(el => ({ c: el.className, ok: el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1 })));
+  const front = await p.evaluate(() => [...document.querySelectorAll('.front .lci, .front .r1, .front .r3, .addr')].map(el => ({ c: el.className, ok: el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1 })));
   let ok = fonts.every(Boolean);
   front.forEach(f => { ok = ok && f.ok; console.log(`${f.ok ? '✅' : '❌'} ${f.c} fits`); });
   r.forEach((x, i) => { const good = x.over <= 1 && x.spare >= 0 && !x.wide; ok = ok && good;
@@ -34,7 +36,7 @@ const KIND = { booklet: { html: 'menu/alt/booklet.html', mm: ['148mm', '210mm'],
   console.log(`text size ${k}${fonts.every(Boolean) ? '' : ' · FONTS MISSING ' + fonts}`);
   let s = fs.readFileSync(KIND.html, 'utf8').replace(/:root \{ --k: [\d.]+ \}/, `:root { --k: ${k} }`); let n = 0;
   s = s.replace(new RegExp(`<div class="${KIND.box}"(?: style="[^"]*")?>`, 'g'), () => `<div class="${KIND.box}" style="--rp:${rp[n]}px;--hx:${hx[n++]}px">`); fs.writeFileSync(KIND.html, s);
-  const tmp = path.resolve(`tools/.alt-${process.argv[2] || 'booklet'}.pdf`); await p.pdf({ path: tmp, width: KIND.mm[0], height: KIND.mm[1], printBackground: true }); await b.close();
+  const tmp = path.resolve(`tools/.alt-${process.argv[2] || 'leaflet'}.pdf`); await p.pdf({ path: tmp, width: KIND.mm[0], height: KIND.mm[1], printBackground: true }); await b.close();
   fs.copyFileSync(tmp, KIND.out);
   if (KIND.print) { require('child_process').execFileSync('python3', ['tools/alt_look.py', 'impose', KIND.out, KIND.print]); console.log('wrote ' + KIND.print); }
   console.log('wrote ' + KIND.out); process.exit(ok ? 0 : 1); })();

@@ -82,33 +82,34 @@ def check():
         if any(x['den'] and html.escape(x['den']) in lf for x in items.values()): bad.append('leaflet: has ingredients (it should not)')
         if ALLERGY_EN in U(lf): bad.append('leaflet: has the allergy notice (Ryan: not on the leaflet)')
     except FileNotFoundError as e: bad.append(f'leaflet not built: {e.filename}')
-    # 1b2. the black booklet (tools/alt-booklet.py, 4 Dec 2026): A5, 8 pages in the look of Ryan's cover: every item with
-    #      its Persian name, price and ingredients in English and Persian, sauces, drinks, the allergy notice (exactly the
-    #      shop's FSA sign), the shop's loyalty card word for word on the cover, the address and 020 8259 4026 only
+    # 1b2. the black leaflet (tools/alt-leaflet.py, 4 Dec 2026 18:13): one A5 sheet in the look of Ryan's cover: every item
+    #      with its Persian name, price and the ingredients in English only (Ryan: "just add the ingredient English"),
+    #      sauces, drinks, the shop's loyalty card word for word on the cover, the address and 020 8259 4026 only, no
+    #      allergy notice (the leaflet)
     try:
-        bl = rd('menu/alt/booklet.html')
-        rows = re.findall(r'<div class="r"><span class="n">(\d+)</span><div class="b"><div class="l1"><span class="t">(.*?)</span><span class="f">(.*?)</span><span class="p">(.*?)</span></div>(?:<div class="ds"><div class="d">(.*?)</div><div class="dfa">(.*?)</div></div>)?</div></div>', bl)
-        got = {int(n): (U(en), U(fa), U(p), U(d), U(dfa)) for n, en, fa, p, d, dfa in rows}
-        if len(rows) != len(got): bad.append('black booklet: an item number is on it twice')
+        bl = rd('menu/alt/leaflet.html')
+        rows = re.findall(r'<div class="r"><span class="n">(\d+)</span><div class="b"><div class="l1"><span class="t">(.*?)</span><span class="f">(.*?)</span><span class="p">(.*?)</span></div>(?:<div class="d">(.*?)</div>)?</div></div>', bl)
+        got = {int(n): (U(en), U(fa), U(p), U(d)) for n, en, fa, p, d in rows}
+        if len(rows) != len(got): bad.append('black leaflet: an item number is on it twice')
         for n, x in items.items():
-            want = (x['en'], x['fa'], x['price'], x['den'], x['dfa'])
-            if n not in got: bad.append(f'black booklet: {n} {x["en"]} missing')
-            elif got[n] != want: bad.append(f'black booklet: {n} differs: {got[n]} vs list {want}')
-        for n in set(got) - set(items): bad.append(f'black booklet: {n} is not in the list')
-        if [(U(a), U(b)) for a, b in re.findall(r'<div class="s"><span>([^<]*)</span><em>([^<]*)</em></div>', bl)] != list(sauces): bad.append('black booklet: sauces differ from the list')
-        if [(int(n), U(a), U(b), p) for n, a, b, p in re.findall(r'<div class="s"><span><b class="dn">(\d+)</b>(.*?) <em>(.*?)</em></span><strong>(.*?)</strong></div>', bl)] != list(drinks): bad.append('black booklet: drinks differ from the list')
-        ft = ' '.join(U(re.sub(r'<[^>]+>', ' ', bl)).split())
-        if PHONE not in ft or '864 HIGH ROAD, LONDON N12 9RH' not in ft or '07773' in bl: bad.append('black booklet: needs the address and 020 8259 4026 only')
+            want = (x['en'], x['fa'], x['price'], x['den'])
+            if n not in got: bad.append(f'black leaflet: {n} {x["en"]} missing')
+            elif got[n] != want: bad.append(f'black leaflet: {n} differs: {got[n]} vs list {want}')
+        for n in set(got) - set(items): bad.append(f'black leaflet: {n} is not in the list')
+        if 'class="dfa"' in bl or any(x['dfa'] and html.escape(x['dfa']) in bl for x in items.values()): bad.append('black leaflet: has Persian ingredients (Ryan: English only)')
+        if [(U(a), U(b)) for a, b in re.findall(r'<div class="s"><span>([^<]*)</span><em>([^<]*)</em></div>', bl)] != list(sauces): bad.append('black leaflet: sauces differ from the list')
+        if [(int(n), U(a), U(b), p) for n, a, b, p in re.findall(r'<div class="s"><span><b class="dn">(\d+)</b>(.*?) <em>(.*?)</em></span><strong>(.*?)</strong></div>', bl)] != list(drinks): bad.append('black leaflet: drinks differ from the list')
+        if '07773' in bl: bad.append('black leaflet: phone must be 020 8259 4026 only')
         offer = re.search(r"^OFFER = (\{.*\})$", rd('tools/leaflet.py'), re.M); offer = ast.literal_eval(offer.group(1)) if offer else {}
         words = [w for v in [offer.get('title', '')] + offer.get('lines', []) + [offer.get('big', '')] for w in v.split(' · ') if w]
         cover = re.search(r'<section class="page front">(.*?)</section>', bl, re.S)
         t = ' '.join(U(re.sub(r'<[^>]+>', ' ', cover.group(1) if cover else '')).split())
         for w in words:
-            if w not in t: bad.append(f'black booklet cover: the loyalty card is missing "{w}"')
-        if PHONE not in t or '864 HIGH ROAD, LONDON N12 9RH' not in t: bad.append('black booklet cover: needs the address and 020 8259 4026')
-        if not words: bad.append('black booklet: could not read the loyalty card words from tools/leaflet.py')
-        if ALLERGY_EN not in U(bl) or ALLERGY_FA not in U(bl): bad.append('black booklet: the allergy notice must be exactly the FSA sign, English and Persian')
-    except FileNotFoundError as e: bad.append(f'black booklet not built: {e.filename}')
+            if w not in t: bad.append(f'black leaflet front: the loyalty card is missing "{w}"')
+        if not words: bad.append('black leaflet: could not read the loyalty card words from tools/leaflet.py')
+        if PHONE not in t or '864 HIGH ROAD, LONDON N12 9RH' not in t: bad.append('black leaflet front: needs the address and 020 8259 4026')
+        if ALLERGY_EN in U(bl): bad.append('black leaflet: has the allergy notice (Ryan: not on the leaflet)')
+    except FileNotFoundError as e: bad.append(f'black leaflet not built: {e.filename}')
     # 1c. the chef's sheet (A3, kitchen): the board's numbers, Persian names, sizes and Persian ingredients word for word,
     #     the sauces and drinks in Persian; no prices, no English (Ryan, 27 Nov 2026: "the exact same ... not making up anything")
     try:
@@ -183,7 +184,7 @@ def check():
     for f in ('menu/a4/Back.dc.html', 'site/monitor-1/index.html', 'menu/menu.html'):
         t = U(rd(f))
         if ALLERGY_EN not in t or ALLERGY_FA not in t: bad.append(f'{f}: the food allergy notice is not exactly the FSA sign')
-    print(f'Checked {len(items)} items, {len(sauces)} sauces, {len(drinks)} drinks on the A4, the leaflet, the black booklet, the chef sheet, both TVs and the phone menu:',
+    print(f'Checked {len(items)} items, {len(sauces)} sauces, {len(drinks)} drinks on the A4, the leaflet, the black leaflet, the chef sheet, both TVs and the phone menu:',
           'all match the list' if not bad else f'{len(bad)} problems')
     for b in bad: print('  ✗', b)
     return not bad
