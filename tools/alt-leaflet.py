@@ -12,8 +12,8 @@ a5 2 pages the stamp bigger just add the ingredient English", "Only 2 pages" (th
          side by side under them; a thin frame in the cover's orange with its diamonds (its own frame would take a
          quarter of the page), 4 mm in from the edge so a printer doesn't cut it
     python3 tools/alt-leaflet.py && node tools/alt-pdf.cjs leaflet
-      -> menu/Ajdar_Zapata_Leaflet_A5_Black_print_A4.pdf (what Ryan prints: two leaflets on each A4 sheet, both sides,
-         flip on the short edge, cut in half) and menu/Ajdar_Zapata_Leaflet_A5_Black.pdf (the two sides, A5)
+      -> menu/Ajdar_Zapata_Leaflet_A5_Black.pdf: the two A5 sides, what Ryan gets (18:21: "2 pages not dupe", so no
+         sheet with two copies on it)
 Writes menu/alt/leaflet.html. The back's text size is one number, --k, that tools/alt-pdf.cjs sets as large as the page
 allows. tools/menu-check.py checks it word for word.
 """

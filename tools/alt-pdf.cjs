@@ -1,15 +1,12 @@
 // The black leaflet in the look of Ryan's cover (menu/alt/leaflet.html, made by tools/alt-leaflet.py) to PDF:
-//   node tools/alt-pdf.cjs leaflet  ->  menu/Ajdar_Zapata_Leaflet_A5_Black_print_A4.pdf (two leaflets on each A4 sheet:
-//                                       print both sides, flip on the short edge, cut in half) and
-//                                       menu/Ajdar_Zapata_Leaflet_A5_Black.pdf (the two A5 sides)
+//   node tools/alt-pdf.cjs leaflet  ->  menu/Ajdar_Zapata_Leaflet_A5_Black.pdf (the two A5 sides: what Ryan gets, 18:21 "2 pages not dupe")
 // First it finds the biggest text size (--k) at which the back fits (nothing past the frame, nothing off a line), the
 // same in both columns; a column with room to spare gets it spread between its rows (--rp). Both are written back into
 // the HTML. It also checks that nothing on the cover's loyalty card or in the address line runs out of its box.
 // Fonts: Rye, Roboto Slab, Barlow (Condensed), Vazirmatn (Google Fonts; in a Claude sandbox install them locally,
 // HANDOFF.md).
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
-const KIND = { leaflet: { html: 'menu/alt/leaflet.html', mm: ['148mm', '210mm'], vp: [559, 794], box: 'col', out: 'menu/Ajdar_Zapata_Leaflet_A5_Black.pdf',
-  print: 'menu/Ajdar_Zapata_Leaflet_A5_Black_print_A4.pdf' } }[process.argv[2] || 'leaflet'];
+const KIND = { leaflet: { html: 'menu/alt/leaflet.html', mm: ['148mm', '210mm'], vp: [559, 794], box: 'col', out: 'menu/Ajdar_Zapata_Leaflet_A5_Black.pdf' } }[process.argv[2] || 'leaflet'];
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: KIND.vp[0], height: KIND.vp[1] } });
   await p.goto('file://' + path.resolve(KIND.html), { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
