@@ -3,3 +3,4 @@ node_modules/
 tools/.sections*
 tools/.a4-*
 tools/__pycache__/
+tools/.alt-*
