@@ -1,6 +1,6 @@
-"""The look of Ryan's cover (menu/Ajdar_Zapata_Menu_Cover.pdf, 4 Dec 2026), for tools/alt-leaflet.py (the A5 leaflet
+"""The look of Ryan's cover (menu/Ajdar_Zapata_Menu_Cover.pdf, 4 Dec 2026), for tools/alt-booklet.py (the A5 booklet
 in this look, and anything else made in it later): its colours, its picture, its own frame cut out of the picture,
-and a label like its "GIANT DONER" ones.
+a label like its "GIANT DONER" ones, and impose() for printing the booklet on A4.
 
 The cover is one picture (1054 x 1492 px) placed on an A4 page filled with #070605, 9 pt in from the sides and
 12.36 pt from the top and bottom; every page in this look places its picture or frame the same way (place()).
@@ -54,13 +54,35 @@ def frame(out, address_rule=True):
     Image.fromarray(out_a.clip(0, 255).astype(np.uint8)).resize((W * 2, H * 2), Image.LANCZOS).save(out, optimize=True)
 
 
-def plate(w, h=34, r=9, edge=2.6):
-    """A label like the cover's ("GIANT DONER"): black, orange double edge, scooped corners."""
+def plate(w, h=34, r=9, edge=2.6, fill='#0b0603', stroke=ORANGE):
+    """A label like the cover's ("GIANT DONER"): black, orange double edge, scooped corners (or any fill and edge)."""
     def path(i, r):
         x0, y0, x1, y1 = i, i, w - i, h - i
         return (f'M{x0 + r},{y0} H{x1 - r} A{r},{r} 0 0 0 {x1},{y0 + r} V{y1 - r} A{r},{r} 0 0 0 {x1 - r},{y1} '
                 f'H{x0 + r} A{r},{r} 0 0 0 {x0},{y1 - r} V{y0 + r} A{r},{r} 0 0 0 {x0 + r},{y0} Z')
     i2 = edge + 2.6
     return (f'<svg class="pl" viewBox="0 0 {w} {h}" width="{w}" height="{h}" aria-hidden="true">'
-            f'<path d="{path(edge / 2 + .1, r)}" fill="#0b0603" stroke="{ORANGE}" stroke-width="{edge}"/>'
-            f'<path d="{path(i2, max(r - i2 + 2, 3))}" fill="none" stroke="{ORANGE}" stroke-width="1"/></svg>')
+            f'<path d="{path(edge / 2 + .1, r)}" fill="{fill}" stroke="{stroke}" stroke-width="{edge}"/>'
+            f'<path d="{path(i2, max(r - i2 + 2, 3))}" fill="none" stroke="{stroke}" stroke-width="1"/></svg>')
+
+
+def impose(src, out):
+    """The 8 A5 pages of src as a booklet on 2 A4 sheets (landscape, two pages side by side), in the order a printer
+    prints them: sheet 1 [8|1] and on its back [2|7], sheet 2 [6|3] and [4|5]. Print both sides, flip on the short
+    edge, put sheet 2 inside sheet 1, fold, staple."""
+    from pypdf import PdfReader, PdfWriter, Transformation, PageObject
+    r = PdfReader(src); assert len(r.pages) == 8, f'{src}: {len(r.pages)} pages, not 8'
+    W, H = 841.89, 595.28
+    pw, ph = float(r.pages[0].mediabox.width), float(r.pages[0].mediabox.height)
+    w = PdfWriter()
+    for a, b in ((8, 1), (2, 7), (6, 3), (4, 5)):
+        sheet = PageObject.create_blank_page(width=W, height=H)
+        for i, n in enumerate((a, b)):
+            sheet.merge_transformed_page(r.pages[n - 1], Transformation().translate((W - 2 * pw) / 2 + i * pw, (H - ph) / 2))
+        w.add_page(sheet)
+    with open(out, 'wb') as f: w.write(f)
+
+
+if __name__ == '__main__':
+    import sys
+    if sys.argv[1:2] == ['impose']: impose(sys.argv[2], sys.argv[3])
