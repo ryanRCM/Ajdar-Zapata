@@ -14,17 +14,18 @@ PALETTE = {1: {'heading': (120, 10, 0), 'price': (222, 22, 10), 'persian': (168,
            2: {'heading': (110, 6, 0), 'price': (206, 14, 30), 'persian': (150, 46, 0), 'name': (14, 10, 8), 'desc': (70, 46, 34)}}
 KEY = {'STARTERS & SIDES': 'starters', 'SAUCE SELECTION': 'sauces', 'ZAPATA SPECIALS': 'zapata', 'SANDWICHES': 'sandwiches', 'BURGERS': 'burgers', 'DONER BAGUETTES': 'doner',
        'DONER PLATTERS': 'platters', 'SHAWARMA': 'shawarma', 'HOT DOGS': 'hotdogs', 'DRINKS': 'drinks'}
-WIDTH = {'zapata': 1400, 'starters': 1400, 'sauces': 600, 'drinks': 600, 'sandwiches': 1400, 'burgers': 1400, 'doner': 1100, 'platters': 1100, 'shawarma': 1100, 'hotdogs': 1100}   # TV1 columns 1400 (29 Nov: with the Persian ingredients, the widest that keeps the text biggest), TV2's food column 1800, the side column (sauces, drinks) 600 (Ryan, 27 Nov 2026)
+WIDTH = {'zapata': 900, 'starters': 700, 'sauces': 600, 'drinks': 600, 'sandwiches': 750, 'burgers': 750, 'doner': 700, 'platters': 700, 'shawarma': 1000, 'hotdogs': 1000}   # each panel's drawing width (13 Dec 2026: narrow columns, so the text is as big as it goes; see HALVES); the side column (sauces, drinks) 600 (Ryan, 27 Nov 2026)
 DESC = {'zapata', 'starters', 'sandwiches', 'burgers', 'doner', 'platters', 'shawarma', 'hotdogs'}   # ingredients on every item that has them (Ryan, 26 Nov 2026: "everything ... ingredients")
 DESC_FA = True   # Persian ingredients too (Ryan, 29 Nov 2026: "update the menu board to have Persian ingredients there as well"; on 26 Nov they were left off for size)
-STATIC = [['starters', 'zapata'], ['sandwiches', 'burgers', 'doner'], ['drinks', 'sauces'], ['platters', 'shawarma', 'hotdogs']]
+STATIC = [['starters', 'sandwiches'], ['zapata', 'burgers'], ['doner', 'platters'], ['shawarma', 'hotdogs'], ['drinks', 'sauces']]
 # The halves: ONE menu split across the two TVs, read left to right (Ryan, 27 Nov 2026: "it's always going to be one
 # menu split across the two monitors"; "sauces and drinks smaller, to the side"): left TV Starters, Sandwiches |
 # Burgers, Doner; right TV Platters, Shawarma, Hot Dogs | a narrow side column of Sauces, Drinks and the allergy notice.
 # Both TVs use the same text size (the smaller of the two that fit), so the pair reads as one board.
-HALVES = {1: [['starters', 'sandwiches'], ['zapata', 'burgers']], 2: [['doner', 'platters'], ['shawarma', 'hotdogs'], ['sauces', 'drinks']]}
-# 13 Dec 2026 (Ryan): the Zapata items in a section of their own, ZAPATA SPECIALS, at the top of the left TV's second column,
-# with a filled heading so it stands out; the right TV has two food columns (1100 wide) so the text stays as big as before.
+HALVES = {1: [['starters'], ['zapata'], ['sandwiches', 'burgers']], 2: [['doner', 'platters'], ['shawarma', 'hotdogs'], ['sauces', 'drinks']]}
+# 13 Dec 2026 (Ryan): the Zapata items in a section of their own, ZAPATA SPECIALS (filled heading), the middle column of the left TV.
+# 14:33 "text needs to be way bigger ... very visible", keeping every ingredient: bigger, heavier type, the ingredients across
+# the whole row, and three narrow columns per TV (widths found by trying every split): text scale ~0.74, names ~33% bigger on screen.
 NOTE = {2: 2}
 SIDE = {2: 2}   # the narrow side column: drawn small (600 wide, smaller type) and given no extra width
 # The food allergy notice at the end of the menu: half 2, under the side column, at least NOTE_MIN px tall at 1080
@@ -43,7 +44,8 @@ def row(x, key):
         m, l = [v.split(' ')[1] for v in pr.split(' · ')]
         price = f'<span class="ml"><i>M</i>{e(m)}</span><span class="ml"><i>L</i>{e(l)}</span>'
     else: price = f'<span class="p">{e(pr)}</span>'
-    return f'<div class="r"><span class="n">{x["n"]}</span><div class="b"><div class="t">{e(name)}{tag}</div>{desc}</div><span class="f" dir="rtl">{e(x["fa"])}</span>{price}</div>'
+    # the Persian name sits beside the English one, or under it, right-aligned, when the two don't fit on one line
+    return f'<div class="r"><span class="n">{x["n"]}</span><div class="b"><div class="t">{e(name)}{tag}</div><span class="f" dir="rtl">{e(x["fa"])}</span></div><span class="pr">{price}</span>{desc}</div>'
 
 def sec(title, fa, items):
     key = KEY[title]
@@ -67,27 +69,27 @@ body{{font-family:'Barlow Semi Condensed',sans-serif;color:{c['name']};padding:4
 .sec{{padding:2px 4px 6px}}
 .h{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid {c['heading']};padding-bottom:12px;margin-bottom:2px;color:{c['heading']};font:400 52px/1 'Bebas Neue',sans-serif;letter-spacing:3px;-webkit-text-stroke:1.2px {c['heading']}}}
 .hf{{font:800 38px/1.2 'Vazirmatn',sans-serif;letter-spacing:0;color:{c['persian']};-webkit-text-stroke:0}}
-.r{{display:flex;align-items:center;gap:18px;padding:9px 0 10px;border-bottom:2px solid rgba(90,30,0,.14)}} .r:last-child,.s:last-child{{border-bottom:0}}
+.r{{display:grid;grid-template-columns:50px minmax(0,1fr) auto;align-items:center;column-gap:18px;padding:7px 0 8px;border-bottom:2px solid rgba(90,30,0,.16)}} .r>.n{{grid-row:1 / span 3;align-self:center}} .r>.d,.r>.dfa{{grid-column:2 / -1}} .r>.b{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:16px}} .r>.b>.f{{margin-left:auto}} .pr{{display:flex;gap:10px;align-items:baseline;justify-content:flex-end}} .r:last-child,.s:last-child{{border-bottom:0}}
 .n{{flex:0 0 50px;height:50px;border-radius:11px;background:{c['price']};color:#fff;font:400 30px/50px 'Bebas Neue',sans-serif;text-align:center;letter-spacing:.5px;box-shadow:0 2px 0 rgba(0,0,0,.18)}}
 .b{{flex:1;min-width:0}}
-.t{{font:400 38px/1 'Bebas Neue',sans-serif;letter-spacing:.6px;-webkit-text-stroke:.7px {c['name']};white-space:nowrap}} .t.sm{{font-size:31px}}
+.t{{font:400 44px/1 'Bebas Neue',sans-serif;letter-spacing:.8px;-webkit-text-stroke:1.3px {c['name']};white-space:nowrap}} .t.sm{{font-size:31px}}
 .pill{{display:inline-block;vertical-align:middle;margin:-6px 0 0 14px;border:2.5px solid {c['price']};color:{c['price']};border-radius:99px;font:700 16px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:2px;padding:4px 12px 5px;-webkit-text-stroke:0}}
-.d{{font:500 20px/1.25 'Barlow Semi Condensed',sans-serif;color:{c['desc']};margin-top:5px;letter-spacing:.2px}}
-.dfa{{font:600 19px/1.38 'Vazirmatn',sans-serif;color:{c['desc']};margin-top:2px;text-align:right}}
-.f{{font:800 28px/1.3 'Vazirmatn',sans-serif;color:{c['persian']};white-space:nowrap}}
-.p,.ml{{font:400 48px/1 'Bebas Neue',sans-serif;color:{c['price']};letter-spacing:1px;-webkit-text-stroke:1px {c['price']};min-width:132px;text-align:right;white-space:nowrap}}
+.d{{font:700 25px/1.2 'Barlow Semi Condensed',sans-serif;color:#2a1a0e;margin-top:3px;letter-spacing:.2px}}
+.dfa{{font:700 23px/1.35 'Vazirmatn',sans-serif;color:#2a1a0e;margin-top:1px;text-align:right}}
+.f{{font:900 32px/1.3 'Vazirmatn',sans-serif;color:{c['persian']};white-space:nowrap}}
+.p,.ml{{font:400 54px/1 'Bebas Neue',sans-serif;color:{c['price']};letter-spacing:1px;-webkit-text-stroke:1.6px {c['price']};min-width:132px;text-align:right;white-space:nowrap}}
 .ml{{min-width:150px;font-size:44px}} .ml i{{font:800 19px/1 'Barlow Semi Condensed',sans-serif;font-style:normal;-webkit-text-stroke:0;background:{c['price']};color:#fff;border-radius:6px;padding:3px 7px 4px;margin-right:7px;vertical-align:9px;letter-spacing:0}}
 .soft .b .f{{margin-top:6px;font-size:25px}} .soft{{padding-left:68px}}
 .s{{display:flex;align-items:center;gap:26px;padding:8px 0 9px;border-bottom:2px solid rgba(90,30,0,.14)}} .s .t{{flex:0 0 52%;text-align:right;font-size:40px}} .s .f{{font-size:31px}}
 #sauces .h,#drinks .h{{font-size:42px;padding-bottom:9px}} #sauces .hf,#drinks .hf{{font-size:30px}}
-#sauces .s{{gap:16px;padding:5px 0 6px}} #sauces .s .t{{font-size:30px;flex:0 0 50%}} #sauces .s .f{{font-size:24px}}
-#drinks .r{{gap:12px;padding:5px 0 6px}} #drinks .n{{flex:0 0 38px;height:38px;border-radius:9px;font-size:23px;line-height:38px}} #drinks .t{{font-size:29px}} #drinks .f{{font-size:21px}} #drinks .p{{font-size:36px;min-width:96px}}
+#sauces .s{{gap:16px;padding:5px 0 6px}} #sauces .s .t{{font-size:34px;flex:0 0 50%;-webkit-text-stroke:1.1px {c['name']}}} #sauces .s .f{{font-size:27px}}
+#drinks .r{{grid-template-columns:38px minmax(0,1fr) auto auto;column-gap:12px;padding:5px 0 6px}} #drinks .n{{flex:0 0 38px;height:38px;border-radius:9px;font-size:23px;line-height:38px}} #drinks .t{{font-size:33px}} #drinks .f{{font-size:24px}} #drinks .p{{font-size:40px;min-width:96px}}
 #zapata .h{{background:{c['heading']};color:#fff;-webkit-text-stroke:1.2px #fff;border-radius:12px;padding:12px 18px 10px;margin-bottom:6px;border-bottom:0}} #zapata .hf{{color:#ffd23a}}
 #zapata .n{{background:{c['heading']}}}
-#starters .r{{padding:6px 0 7px}} #doner .r,#platters .r,#shawarma .r,#hotdogs .r{{padding:8px 0 9px}}
+#starters .r{{padding:6px 0 7px}} #doner .r,#platters .r,#shawarma .r,#hotdogs .r{{padding:7px 0 8px}}
 '''
     secs = ''.join(sec(*s) for _, _, ss in PAGES for s in ss)
-    return ('<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Semi+Condensed:wght@500;700;800&family=Vazirmatn:wght@700;800&display=swap" rel="stylesheet">'
+    return ('<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Semi+Condensed:wght@500;700;800&family=Vazirmatn:wght@700;800;900&display=swap" rel="stylesheet">'
             f'<style>{css}</style></head><body>{secs}</body></html>')
 
 def sizes():
