@@ -28,11 +28,11 @@ PAGES = [
      it(2, 'Chicken Wings · 8 pcs', 'بال مرغ ۸ تکه', '£7.99'),
      it(3, 'Fries', 'چیپس', 'M £2.99 · L £4.99'),
      it(4, 'Cheesy Fries', 'چیپس پنیری', '£4.99', den='Fries with mozzarella.', dfa='چیپس با پنیر موتزارلا.'),   # Ryan, 13 Dec 2026: "the normal cheesy fries is with mozzarella, and that is also £4.99" (was £3.99)
-     it(5, 'Peri Peri Fries', 'چیپس پری‌پری', '£3.49'),
-     it(6, 'Zapata Loaded Fries', 'چیپس ویژه زاپاتا', '£7.99', den='Chips, cheese, olives, mushroom & beef salami.', dfa='چیپس، پنیر، زیتون، قارچ و کالباس گوشت.'),
-     it(7, 'Chicken Nuggets', 'ناگت مرغ', '£4.99'),
-     it(8, 'Mexican Corn Cup', 'لیوان ذرت مکزیکی', '£8.99', den='Sweetcorn, mushroom, butter, lemon juice, cheese, mayonnaise & thyme, served in a cup.', dfa='ذرت شیرین، قارچ، کره، آبلیمو، پنیر، مایونز و آویشن، سرو در لیوان.'),
-     it(9, 'Cheesy Fries with Parmesan', 'چیپس پنیری با پارمزان', '£4.99'),   # Ryan, 13 Dec 2026: new, £4.99 (Persian is Claude's, for Mama to check)
+     it(5, 'Parmesan Fries', 'چیپس پارمزان', '£4.99'),   # Ryan, 13 Dec 2026: new, £4.99; 16:37 moved to 5, under Cheesy Fries (5-8 moved down to 6-9), renamed Parmesan Fries (Persian is Claude's, for Mama to check)
+     it(6, 'Peri Peri Fries', 'چیپس پری‌پری', '£3.49'),
+     it(7, 'Zapata Loaded Fries', 'چیپس ویژه زاپاتا', '£7.99', den='Chips, cheese, olives, mushroom & beef salami.', dfa='چیپس، پنیر، زیتون، قارچ و کالباس گوشت.'),
+     it(8, 'Chicken Nuggets', 'ناگت مرغ', '£4.99'),
+     it(9, 'Mexican Corn Cup', 'لیوان ذرت مکزیکی', '£8.99', den='Sweetcorn, mushroom, butter, lemon juice, cheese, mayonnaise & thyme, served in a cup.', dfa='ذرت شیرین، قارچ، کره، آبلیمو، پنیر، مایونز و آویشن، سرو در لیوان.'),
      it(10, 'Coleslaw', 'سالاد کلم', '£3.99', den='White cabbage, carrot, mayonnaise, lemon juice, salt & black pepper.', dfa='کلم سفید، هویج، مایونز، آبلیمو، نمک و فلفل سیاه.'),
    ]),
    ('SAUCE SELECTION', 'انتخاب سس', 'SAUCES'),

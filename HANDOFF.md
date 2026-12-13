@@ -19,6 +19,7 @@
 - **ZAPATA SPECIALS (ویژه‌های زاپاتا), a section of its own for all the Zapata items** ("add a specific section just for all the Zapata branded sandwiches ... to the menu board"): **14, 15, 19, 20, 21, 25, 33 moved there** (Ryan chose "all Zapata" and "move them"), numbers unchanged so the chef sheet still matches. Sandwiches are now 11-13, Burgers 16-18, Doner 22-24, Hot Dogs 32, 34-36.
 - **TVs:** left = Starters over Sandwiches | **Zapata Specials** (filled dark-red heading, yellow Persian, dark-red number tags; photo `salami-steak-sub`) over Burgers; right = Doner over Platters | Shawarma over Hot Dogs (food columns 1100 wide) | Sauces, Drinks, allergy notice. Text scale 0.646 (was 0.650). "Overall update it and make it nice."
 - **14:33 "Text needs to be way bigger ... very visible"** (kept every ingredient, Ryan's choice): bigger, heavier type (names 44, prices 54, Persian names 32/900, ingredients 25/23 bold, darker), the ingredients run across the whole row, the Persian name drops under the English one when they don't fit, and **three narrow columns per TV**: left Starters | Zapata Specials | Sandwiches over Burgers; right Doner over Platters | Shawarma over Hot Dogs | Sauces, Drinks, allergy notice. Text scale 0.740 (was 0.646): names ~33%, ingredients ~45% bigger on screen. Widths found by trying every split (now capped by the side column).
+- **16:37: the parmesan one is now 5 Parmesan Fries (چیپس پارمزان, Claude's Persian), under 4 Cheesy Fries; Peri Peri Fries 6, Zapata Loaded Fries 7, Chicken Nuggets 8, Mexican Corn Cup 9, Coleslaw 10.**
 - **Sauces: + Honey Teriyaki** ("Add teriyaki sauce with HONEY"; Persian سس تریاکی عسلی is Claude's).
 - **4 Cheesy Fries is with mozzarella, £4.99** (was £3.99; ingredients "Fries with mozzarella."). **New 9 Cheesy Fries with Parmesan £4.99** (number 9 was free; Ryan chose it).
 - Printed: A4 front Starters, Sandwiches, Burgers | Zapata Specials, Doner (text K1 1.02, was 1.11, to fit); leaflet back Starters, Zapata Specials, Sandwiches, Burgers, Doner | Platters, Shawarma, Hot Dogs, Sauces, Drinks (K2 0.8, was 0.87; Zapata Specials has no photo there yet); black leaflet starters, Zapata, sandwiches, burgers | doner, platters, shawarma, hot dogs. Chef sheet text K 0.96 (was 0.98) to fit the new item and sauce.
@@ -76,7 +77,7 @@
 ## Open (ask Ryan / Mama)
 - [ ] Ryan: keep the loyalty card on the leaflet? (Not on his 27 Nov version; kept, as he asked on 26 Nov.)
 - [ ] Ryan: TVs stay yellow? (27 Nov "same colour palette" was read as the A4.)
-- [ ] Mama to check Claude's Persian: سس باربیکیو (BBQ), فیله برگر مرغ زاپاتا (19); 13 Dec: ویژه‌های زاپاتا (Zapata Specials), سس تریاکی عسلی (Honey Teriyaki), چیپس پنیری با پارمزان (9), چیپس با پنیر موتزارلا (4's ingredients).
+- [ ] Mama to check Claude's Persian: سس باربیکیو (BBQ), فیله برگر مرغ زاپاتا (19); 13 Dec: ویژه‌های زاپاتا (Zapata Specials), سس تریاکی عسلی (Honey Teriyaki), چیپس پارمزان (5 Parmesan Fries), چیپس با پنیر موتزارلا (4's ingredients).
 - [ ] A photo for Zapata Specials on the orange leaflet (none yet).
 - [ ] Ryan: should Pickle Sauce also be in the sauce list? (His photo stopped at BBQ.)
 
