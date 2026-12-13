@@ -28,7 +28,7 @@ PAGES = [
      it(2, 'Chicken Wings · 8 pcs', 'بال مرغ ۸ تکه', '£7.99'),
      it(3, 'Fries', 'چیپس', 'M £2.99 · L £4.99'),
      it(4, 'Cheesy Fries', 'چیپس پنیری', '£4.99', den='Fries with mozzarella.', dfa='چیپس با پنیر موتزارلا.'),   # Ryan, 13 Dec 2026: "the normal cheesy fries is with mozzarella, and that is also £4.99" (was £3.99)
-     it(5, 'Parmesan Fries', 'چیپس پارمزان', '£4.99'),   # Ryan, 13 Dec 2026: new, £4.99; 16:37 moved to 5, under Cheesy Fries (5-8 moved down to 6-9), renamed Parmesan Fries (Persian is Claude's, for Mama to check)
+     it(5, 'Parmesan Fries', 'چیپس پارمزان', '£3.99'),   # Ryan, 13 Dec 2026 20:05: £3.99 (was £4.99); new 13 Dec; 16:37 moved to 5, under Cheesy Fries (5-8 moved down to 6-9), renamed Parmesan Fries (Persian is Claude's, for Mama to check)
      it(6, 'Peri Peri Fries', 'چیپس پری‌پری', '£3.49'),
      it(7, 'Zapata Loaded Fries', 'چیپس ویژه زاپاتا', '£7.99', den='Chips, cheese, olives, mushroom & beef salami.', dfa='چیپس، پنیر، زیتون، قارچ و کالباس گوشت.'),
      it(8, 'Chicken Nuggets', 'ناگت مرغ', '£4.99'),
