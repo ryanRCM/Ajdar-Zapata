@@ -40,7 +40,7 @@ PHONE = '020 8259 4026'
 ADDRESS = '864 High Road, London N12 9RH'
 # the offer: the shop's loyalty card, word for word (Ryan's photo, 26 Nov 2026 16:05)
 OFFER = {'title': 'LOYALTY CARD · DAILY REWARDS', 'lines': ['£10 = 1 STAMP · £20+ = 2 STAMPS · ONE ORDER PER DAY'], 'big': '5 STAMPS · 1 FREE SHAWARMA'}
-COLS = [['STARTERS & SIDES', 'SANDWICHES', 'BURGERS', 'DONER BAGUETTES'], ['DONER PLATTERS', 'SHAWARMA', 'HOT DOGS']]
+COLS = [['STARTERS & SIDES', 'ZAPATA SPECIALS', 'SANDWICHES', 'BURGERS', 'DONER BAGUETTES'], ['DONER PLATTERS', 'SHAWARMA', 'HOT DOGS']]   # 13 Dec 2026: Zapata Specials (and Doner to the left, to fit)
 
 CSS = BAR_CSS + f"""
 body{{margin:0}}
@@ -73,8 +73,8 @@ def row(x):
 
 def sec(t):
     fa, its = secs[t]
-    url, _, framed = PICS[t]
-    ph = f'<img class="ph{" fr" if framed else ""}" src="{url}" alt="">'
+    url, _, framed = PICS.get(t, (None, None, False))   # Zapata Specials (13 Dec 2026): no photo of its own yet
+    ph = f'<img class="ph{" fr" if framed else ""}" src="{url}" alt="">' if url else ''
     return f'<div class="sec"><div class="h"><b>{e(t)}</b><i>{e(fa)}</i></div>{ph}' + ''.join(row(x) for x in its) + '</div>'
 
 
@@ -137,6 +137,6 @@ back = ('<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax
 
 os.makedirs('menu/leaflet', exist_ok=True)
 open('menu/leaflet/Main.dc.html', 'w').write(page('Ajdar Zapata Leaflet – front', front, float(os.environ.get('K1', '1')), f'16px 22px {FH + 10}px'))
-open('menu/leaflet/Back.dc.html', 'w').write(page('Ajdar Zapata Leaflet – back (menu)', back, float(os.environ.get('K2', '0.87')), '0 14px 10px'))
+open('menu/leaflet/Back.dc.html', 'w').write(page('Ajdar Zapata Leaflet – back (menu)', back, float(os.environ.get('K2', '0.8')), '0 14px 10px'))
 json.dump(ASSETS, open('menu/leaflet/assets.json', 'w'), indent=1)
 print('wrote menu/leaflet/Main.dc.html, Back.dc.html')

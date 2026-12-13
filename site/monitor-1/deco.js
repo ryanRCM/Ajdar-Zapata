@@ -10,7 +10,7 @@
   // Only real photos of what is on the menu (no drink or fries photo yet: the flame).
   const PICS = {
     starters: ['flame'], sauces: ['sauce-garlic-dill', 'sauce-spicy-chilli'],
-    sandwiches: ['beef-salami-baguette', 'chicken-salami-baguette', 'mixed-salami-baguette'], burgers: ['beef-patty-sub', 'chicken-fillet-sub'],
+    sandwiches: ['beef-salami-baguette', 'chicken-salami-baguette', 'mixed-salami-baguette'], burgers: ['beef-patty-sub', 'chicken-fillet-sub'], zapata: ['salami-steak-sub', 'flame'],
     doner: ['doner-meat', 'flame'], platters: ['doner-platter', 'flame'], shawarma: ['shawarma-wraps', 'flame'], hotdogs: ['salami-sub', 'flame'],
     drinks: ['flame'],
   };

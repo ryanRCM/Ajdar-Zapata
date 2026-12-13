@@ -12,7 +12,7 @@ window.AZShow = (() => {
   // two or three menu slides.
   const SLIDES = [   // menu holds as on main (Ryan, 2 Nov 2026: slower, 11-14 s)
     ['starters', 14], ['sauces', 12], ['hero-sauce', 14],
-    ['sandwiches', 14], ['burgers', 13], ['hero-sandwich', 11],
+    ['zapata', 14], ['sandwiches', 12], ['burgers', 12], ['hero-sandwich', 11],
     ['doner', 12], ['platters', 11], ['hero-burger', 11],
     ['shawarma', 11], ['hero-lineup', 13], ['hotdogs', 13], ['drinks', 11], ['hero-brand', 11],
   ];

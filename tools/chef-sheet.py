@@ -104,5 +104,5 @@ renderVals() {{ return {{}}; }}
 
 
 os.makedirs('menu/chef', exist_ok=True)
-open('menu/chef/Main.dc.html', 'w').write(page(float(os.environ.get("K", "0.98"))))
+open('menu/chef/Main.dc.html', 'w').write(page(float(os.environ.get("K", "0.96"))))
 print('wrote menu/chef/Main.dc.html')

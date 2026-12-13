@@ -1,12 +1,13 @@
-/* Made by tools/make-sections.py: do not edit by hand. Full-menu TV, everything at once, text scale 0.424. */
-.sec-starters { left: 0.729%; top: 1.111%; width: 37.076%; height: 33.279%; }
-.sec-sandwiches { left: 0.729%; top: 35.501%; width: 37.076%; height: 29.822%; }
-.sec-burgers { left: 0.729%; top: 66.435%; width: 37.076%; height: 32.454%; }
-.sec-drinks { left: 38.430%; top: 1.111%; width: 14.300%; height: 20.355%; }
-.sec-sauces { left: 38.430%; top: 22.577%; width: 14.300%; height: 16.466%; }
-html:not(.half-1):not(.half-2) .note { display: flex; position: absolute; z-index: 1; flex-direction: column; justify-content: center; padding: .8vh 1.2vh; color: var(--ink); text-align: left; left: 38.430%; top: 40.154%; width: 14.300%; height: 58.735%; }
+/* Made by tools/make-sections.py: do not edit by hand. Full-menu TV, everything at once, text scale 0.395. */
+.sec-starters { left: 0.729%; top: 1.111%; width: 29.819%; height: 47.036%; }
+.sec-zapata { left: 0.729%; top: 49.258%; width: 29.819%; height: 49.631%; }
+.sec-sandwiches { left: 31.174%; top: 1.111%; width: 29.819%; height: 31.011%; }
+.sec-burgers { left: 31.174%; top: 33.234%; width: 29.819%; height: 31.011%; }
+.sec-doner { left: 31.174%; top: 65.356%; width: 29.819%; height: 33.533%; }
+.sec-drinks { left: 61.618%; top: 1.111%; width: 13.375%; height: 19.064%; }
+.sec-sauces { left: 61.618%; top: 21.286%; width: 13.375%; height: 17.090%; }
+html:not(.half-1):not(.half-2) .note { display: flex; position: absolute; z-index: 1; flex-direction: column; justify-content: center; padding: .8vh 1.2vh; color: var(--ink); text-align: left; left: 61.618%; top: 39.487%; width: 13.375%; height: 59.401%; }
 html:not(.half-1):not(.half-2) .note .nt b { font-size: 2.15vh; white-space: normal; } html:not(.half-1):not(.half-2) .note .nt b[lang="fa"] { font-size: 2vh; } html:not(.half-1):not(.half-2) .note p { font-size: 1.8vh; } html:not(.half-1):not(.half-2) .note p[lang="fa"] { font-size: 1.75vh; }
-.sec-doner { left: 53.356%; top: 1.111%; width: 45.915%; height: 25.477%; }
-.sec-platters { left: 53.356%; top: 27.699%; width: 45.915%; height: 19.977%; }
-.sec-shawarma { left: 53.356%; top: 48.788%; width: 45.915%; height: 19.977%; }
-.sec-hotdogs { left: 53.356%; top: 69.876%; width: 45.915%; height: 29.013%; }
+.sec-platters { left: 75.618%; top: 1.111%; width: 23.653%; height: 27.978%; }
+.sec-shawarma { left: 75.618%; top: 30.200%; width: 23.653%; height: 32.619%; }
+.sec-hotdogs { left: 75.618%; top: 63.931%; width: 23.653%; height: 34.958%; }

@@ -12,21 +12,24 @@ PAGES, SAUCES, DRINKS = D['PAGES'], D['SAUCES'], D['DRINKS']
 e = html.escape
 PALETTE = {1: {'heading': (120, 10, 0), 'price': (222, 22, 10), 'persian': (168, 58, 0), 'name': (14, 10, 8), 'desc': (72, 52, 36)},
            2: {'heading': (110, 6, 0), 'price': (206, 14, 30), 'persian': (150, 46, 0), 'name': (14, 10, 8), 'desc': (70, 46, 34)}}
-KEY = {'STARTERS & SIDES': 'starters', 'SAUCE SELECTION': 'sauces', 'SANDWICHES': 'sandwiches', 'BURGERS': 'burgers', 'DONER BAGUETTES': 'doner',
+KEY = {'STARTERS & SIDES': 'starters', 'SAUCE SELECTION': 'sauces', 'ZAPATA SPECIALS': 'zapata', 'SANDWICHES': 'sandwiches', 'BURGERS': 'burgers', 'DONER BAGUETTES': 'doner',
        'DONER PLATTERS': 'platters', 'SHAWARMA': 'shawarma', 'HOT DOGS': 'hotdogs', 'DRINKS': 'drinks'}
-WIDTH = {'starters': 1400, 'sauces': 600, 'drinks': 600, 'sandwiches': 1400, 'burgers': 1400, 'doner': 1400, 'platters': 1800, 'shawarma': 1800, 'hotdogs': 1800}   # TV1 columns 1400 (29 Nov: with the Persian ingredients, the widest that keeps the text biggest), TV2's food column 1800, the side column (sauces, drinks) 600 (Ryan, 27 Nov 2026)
-DESC = {'starters', 'sandwiches', 'burgers', 'doner', 'platters', 'shawarma', 'hotdogs'}   # ingredients on every item that has them (Ryan, 26 Nov 2026: "everything ... ingredients")
+WIDTH = {'zapata': 1400, 'starters': 1400, 'sauces': 600, 'drinks': 600, 'sandwiches': 1400, 'burgers': 1400, 'doner': 1100, 'platters': 1100, 'shawarma': 1100, 'hotdogs': 1100}   # TV1 columns 1400 (29 Nov: with the Persian ingredients, the widest that keeps the text biggest), TV2's food column 1800, the side column (sauces, drinks) 600 (Ryan, 27 Nov 2026)
+DESC = {'zapata', 'starters', 'sandwiches', 'burgers', 'doner', 'platters', 'shawarma', 'hotdogs'}   # ingredients on every item that has them (Ryan, 26 Nov 2026: "everything ... ingredients")
 DESC_FA = True   # Persian ingredients too (Ryan, 29 Nov 2026: "update the menu board to have Persian ingredients there as well"; on 26 Nov they were left off for size)
-STATIC = [['starters', 'sandwiches', 'burgers'], ['drinks', 'sauces'], ['doner', 'platters', 'shawarma', 'hotdogs']]
+STATIC = [['starters', 'zapata'], ['sandwiches', 'burgers', 'doner'], ['drinks', 'sauces'], ['platters', 'shawarma', 'hotdogs']]
 # The halves: ONE menu split across the two TVs, read left to right (Ryan, 27 Nov 2026: "it's always going to be one
 # menu split across the two monitors"; "sauces and drinks smaller, to the side"): left TV Starters, Sandwiches |
 # Burgers, Doner; right TV Platters, Shawarma, Hot Dogs | a narrow side column of Sauces, Drinks and the allergy notice.
 # Both TVs use the same text size (the smaller of the two that fit), so the pair reads as one board.
-HALVES = {1: [['starters', 'sandwiches'], ['burgers', 'doner']], 2: [['platters', 'shawarma', 'hotdogs'], ['sauces', 'drinks']]}
-SIDE = {2: 1}   # the narrow side column: drawn small (600 wide, smaller type) and given no extra width
+HALVES = {1: [['starters', 'sandwiches'], ['zapata', 'burgers']], 2: [['doner', 'platters'], ['shawarma', 'hotdogs'], ['sauces', 'drinks']]}
+# 13 Dec 2026 (Ryan): the Zapata items in a section of their own, ZAPATA SPECIALS, at the top of the left TV's second column,
+# with a filled heading so it stands out; the right TV has two food columns (1100 wide) so the text stays as big as before.
+NOTE = {2: 2}
+SIDE = {2: 2}   # the narrow side column: drawn small (600 wide, smaller type) and given no extra width
 # The food allergy notice at the end of the menu: half 2, under the side column, at least NOTE_MIN px tall at 1080
 # (the menu is sized to leave that room; that column's panels don't stretch, the notice takes what is left).
-NOTE = {2: 1}; NOTE_MIN = 300.0
+NOTE_MIN = 300.0
 SIZES = pathlib.Path('tools/.sections.json')
 
 def row(x, key):
@@ -79,6 +82,8 @@ body{{font-family:'Barlow Semi Condensed',sans-serif;color:{c['name']};padding:4
 #sauces .h,#drinks .h{{font-size:42px;padding-bottom:9px}} #sauces .hf,#drinks .hf{{font-size:30px}}
 #sauces .s{{gap:16px;padding:5px 0 6px}} #sauces .s .t{{font-size:30px;flex:0 0 50%}} #sauces .s .f{{font-size:24px}}
 #drinks .r{{gap:12px;padding:5px 0 6px}} #drinks .n{{flex:0 0 38px;height:38px;border-radius:9px;font-size:23px;line-height:38px}} #drinks .t{{font-size:29px}} #drinks .f{{font-size:21px}} #drinks .p{{font-size:36px;min-width:96px}}
+#zapata .h{{background:{c['heading']};color:#fff;-webkit-text-stroke:1.2px #fff;border-radius:12px;padding:12px 18px 10px;margin-bottom:6px;border-bottom:0}} #zapata .hf{{color:#ffd23a}}
+#zapata .n{{background:{c['heading']}}}
 #starters .r{{padding:6px 0 7px}} #doner .r,#platters .r,#shawarma .r,#hotdogs .r{{padding:8px 0 9px}}
 '''
     secs = ''.join(sec(*s) for _, _, ss in PAGES for s in ss)

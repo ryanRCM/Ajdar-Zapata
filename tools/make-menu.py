@@ -27,30 +27,35 @@ PAGES = [
      it(1, 'Chicken Wings · 5 pcs', 'بال مرغ ۵ تکه', '£5.49'),
      it(2, 'Chicken Wings · 8 pcs', 'بال مرغ ۸ تکه', '£7.99'),
      it(3, 'Fries', 'چیپس', 'M £2.99 · L £4.99'),
-     it(4, 'Cheesy Fries', 'چیپس پنیری', '£3.99'),
+     it(4, 'Cheesy Fries', 'چیپس پنیری', '£4.99', den='Fries with mozzarella.', dfa='چیپس با پنیر موتزارلا.'),   # Ryan, 13 Dec 2026: "the normal cheesy fries is with mozzarella, and that is also £4.99" (was £3.99)
      it(5, 'Peri Peri Fries', 'چیپس پری‌پری', '£3.49'),
      it(6, 'Zapata Loaded Fries', 'چیپس ویژه زاپاتا', '£7.99', den='Chips, cheese, olives, mushroom & beef salami.', dfa='چیپس، پنیر، زیتون، قارچ و کالباس گوشت.'),
      it(7, 'Chicken Nuggets', 'ناگت مرغ', '£4.99'),
      it(8, 'Mexican Corn Cup', 'لیوان ذرت مکزیکی', '£8.99', den='Sweetcorn, mushroom, butter, lemon juice, cheese, mayonnaise & thyme, served in a cup.', dfa='ذرت شیرین، قارچ، کره، آبلیمو، پنیر، مایونز و آویشن، سرو در لیوان.'),
+     it(9, 'Cheesy Fries with Parmesan', 'چیپس پنیری با پارمزان', '£4.99'),   # Ryan, 13 Dec 2026: new, £4.99 (Persian is Claude's, for Mama to check)
      it(10, 'Coleslaw', 'سالاد کلم', '£3.99', den='White cabbage, carrot, mayonnaise, lemon juice, salt & black pepper.', dfa='کلم سفید، هویج، مایونز، آبلیمو، نمک و فلفل سیاه.'),
    ]),
    ('SAUCE SELECTION', 'انتخاب سس', 'SAUCES'),
  ]),
- ('Sandwiches & Burgers', 'ساندویچ و برگر', [
+ ('Zapata Specials, Sandwiches & Burgers', 'ویژه‌های زاپاتا، ساندویچ و برگر', [
+   ('ZAPATA SPECIALS', 'ویژه‌های زاپاتا', [   # Ryan, 13 Dec 2026: a section of its own for all the Zapata items (moved here, numbers unchanged)
+     it(14, 'Royal Zapata Sandwich', 'ساندویچ رویال زاپاتا', '£21.50', den='1 beef steak, 1 chicken steak, 2 slices beef salami, mushroom, cheese, tomato & lettuce in a baguette with pickle sauce.', dfa='۱ استیک گوشت، ۱ استیک مرغ، ۲ ورق کالباس گوشت، قارچ، پنیر، گوجه و کاهو در نان باگت با سس خیارشور.'),   # Ryan, 29 Nov 2026 16:29
+     it(15, 'Giant Ajdar Zapata', 'غول اژدر زاپاتا', '£22.50', den='1 beef steak, 1 chicken steak, 2 slices salami, 1 hot dog, 1 beef patty, mushroom, cheese, tomato & lettuce in a baguette with pickle sauce.', dfa='۱ استیک گوشت، ۱ استیک مرغ، ۲ ورق کالباس، ۱ عدد هات‌داگ، ۱ برگر گوشت، قارچ، پنیر، گوجه و کاهو در نان باگت با سس خیارشور.'),   # Ryan, 29 Nov 2026 16:29
+     it(19, 'Zapata Fillet Chicken Burger', 'فیله برگر مرغ زاپاتا', '£9.50', den='Chicken fillet, cheese & mushroom, pickles, tomato, lettuce & Zapata special sauce.', dfa='فیله مرغ، پنیر و قارچ، خیارشور، گوجه، کاهو و سس مخصوص زاپاتا.'),
+     it(20, 'Royal Zapata Burger', 'رویال برگر زاپاتا', '£13.50', den='Two beef patties, 2 slices salami, mushroom, cheese, tomato, lettuce & Zapata special sauce.', dfa='دو برگر گوشت، ۲ ورق کالباس، قارچ، پنیر، گوجه، کاهو و سس مخصوص زاپاتا.'),   # Ryan, 29 Nov 2026 16:29
+     it(21, 'Giant Zapata Burger', 'غول برگر زاپاتا', '£18.50', den='1 beef patty, 2 slices salami, 1 chicken fillet steak, mushroom, cheese, tomato & lettuce with pickle sauce.', dfa='۱ برگر گوشت، ۲ ورق کالباس، ۱ فیله استیک مرغ، قارچ، پنیر، گوجه و کاهو با سس خیارشور.'),   # Ryan, 29 Nov 2026 16:29
+     it(25, 'Giant Zapata Doner', 'غول دونر زاپاتا', '£17.50', den='Lamb & chicken doner, mushrooms, cheese, pickles, lettuce, red cabbage, tomato, onion & parsley in a baguette ' + ZS, dfa='دونر گوشت و مرغ، قارچ، پنیر، خیارشور، کاهو، کلم قرمز، گوجه، پیاز و جعفری در نان باگت ' + ZSF),
+     it(33, 'Zapata Hot Dog', 'هات‌داگ زاپاتا', '£11.50', den='Hot dog, mushrooms, cheese, tomato & lettuce in a baguette with pickle sauce.', dfa='هات‌داگ، قارچ، پنیر، گوجه و کاهو در نان باگت با سس خیارشور.'),
+   ]),
    ('SANDWICHES', 'ساندویچ', [
      it(11, 'Beef Salami Sandwich', 'ساندویچ کالباس گوشت', '£13.00', den='Beef salami, pickles, lettuce & tomato in a baguette ' + ZS, dfa='کالباس گوشت، خیارشور، کاهو و گوجه در نان باگت ' + ZSF),
      it(12, 'Chicken Salami Sandwich', 'ساندویچ کالباس مرغ', '£12.00', den='Chicken salami, pickles, lettuce & tomato in a baguette ' + ZS, dfa='کالباس مرغ، خیارشور، کاهو و گوجه در نان باگت ' + ZSF),
      it(13, 'Mixed Salami Sandwich', 'ساندویچ کالباس میکس', '£12.50', den='Chicken & beef salami, pickles, lettuce & tomato in a baguette ' + ZS, dfa='کالباس مرغ و گوشت، خیارشور، کاهو و گوجه در نان باگت ' + ZSF),
-     it(14, 'Royal Zapata Sandwich', 'ساندویچ رویال زاپاتا', '£21.50', den='1 beef steak, 1 chicken steak, 2 slices beef salami, mushroom, cheese, tomato & lettuce in a baguette with pickle sauce.', dfa='۱ استیک گوشت، ۱ استیک مرغ، ۲ ورق کالباس گوشت، قارچ، پنیر، گوجه و کاهو در نان باگت با سس خیارشور.'),   # Ryan, 29 Nov 2026 16:29
-     it(15, 'Giant Ajdar Zapata', 'غول اژدر زاپاتا', '£22.50', den='1 beef steak, 1 chicken steak, 2 slices salami, 1 hot dog, 1 beef patty, mushroom, cheese, tomato & lettuce in a baguette with pickle sauce.', dfa='۱ استیک گوشت، ۱ استیک مرغ، ۲ ورق کالباس، ۱ عدد هات‌داگ، ۱ برگر گوشت، قارچ، پنیر، گوجه و کاهو در نان باگت با سس خیارشور.'),   # Ryan, 29 Nov 2026 16:29
    ]),
    ('BURGERS', 'برگر', [
      it(16, 'Classic Burger', 'برگر کلاسیک', '£9.50', den='Beef patty, pickles, tomato, lettuce & Zapata special sauce.', dfa='برگر گوشت، خیارشور، گوجه، کاهو و سس مخصوص زاپاتا.'),
      it(17, 'Double Cheeseburger', 'دبل چیزبرگر', '£11.50', den='Two beef patties, cheese, pickles, tomato, lettuce & Zapata special sauce.', dfa='دو برگر گوشت، پنیر، خیارشور، گوجه، کاهو و سس مخصوص زاپاتا.'),
      it(18, 'Chicken Fillet Burger', 'فیله برگر مرغ', '£7.50', den='1 chicken fillet, pickles, tomato, lettuce & Zapata special sauce.', dfa='۱ فیله مرغ، خیارشور، گوجه، کاهو و سس مخصوص زاپاتا.'),
-     it(19, 'Zapata Fillet Chicken Burger', 'فیله برگر مرغ زاپاتا', '£9.50', den='Chicken fillet, cheese & mushroom, pickles, tomato, lettuce & Zapata special sauce.', dfa='فیله مرغ، پنیر و قارچ، خیارشور، گوجه، کاهو و سس مخصوص زاپاتا.'),
-     it(20, 'Royal Zapata Burger', 'رویال برگر زاپاتا', '£13.50', den='Two beef patties, 2 slices salami, mushroom, cheese, tomato, lettuce & Zapata special sauce.', dfa='دو برگر گوشت، ۲ ورق کالباس، قارچ، پنیر، گوجه، کاهو و سس مخصوص زاپاتا.'),   # Ryan, 29 Nov 2026 16:29
-     it(21, 'Giant Zapata Burger', 'غول برگر زاپاتا', '£18.50', den='1 beef patty, 2 slices salami, 1 chicken fillet steak, mushroom, cheese, tomato & lettuce with pickle sauce.', dfa='۱ برگر گوشت، ۲ ورق کالباس، ۱ فیله استیک مرغ، قارچ، پنیر، گوجه و کاهو با سس خیارشور.'),   # Ryan, 29 Nov 2026 16:29
    ]),
  ]),
  ('Doner & Shawarma', 'دونر و شاورما', [
@@ -58,7 +63,6 @@ PAGES = [
      it(22, 'Lamb Doner', 'دونر گوشت', '£11.50', den='Lamb doner, pickles, lettuce, tomato, onion & parsley in a baguette ' + ZS, dfa='دونر گوشت، خیارشور، کاهو، گوجه، پیاز و جعفری در نان باگت ' + ZSF),
      it(23, 'Chicken Doner', 'دونر مرغ', '£10.50', den='Chicken doner, pickles, lettuce, tomato, onion & parsley in a baguette ' + ZS, dfa='دونر مرغ، خیارشور، کاهو، گوجه، پیاز و جعفری در نان باگت ' + ZSF),
      it(24, 'Mixed Doner', 'دونر میکس', '£11.50', den='Lamb & chicken doner, pickles, lettuce, tomato, onion & parsley in a baguette ' + ZS, dfa='دونر گوشت و مرغ، خیارشور، کاهو، گوجه، پیاز و جعفری در نان باگت ' + ZSF),
-     it(25, 'Giant Zapata Doner', 'غول دونر زاپاتا', '£17.50', den='Lamb & chicken doner, mushrooms, cheese, pickles, lettuce, red cabbage, tomato, onion & parsley in a baguette ' + ZS, dfa='دونر گوشت و مرغ، قارچ، پنیر، خیارشور، کاهو، کلم قرمز، گوجه، پیاز و جعفری در نان باگت ' + ZSF),
    ]),
    ('DONER PLATTERS', 'خوراک دونر', [
      it(26, 'Lamb Doner Platter', 'خوراک دونر گوشت', '£10.50', den='Lamb doner with chips & salad.', dfa='دونر گوشت با چیپس و سالاد.'),
@@ -74,7 +78,6 @@ PAGES = [
  ('Hot Dogs & Drinks', 'هات‌داگ و نوشیدنی', [
    ('HOT DOGS', 'هات‌داگ', [
      it(32, 'Hot Dog', 'هات‌داگ', '£9.50', den='Hot dog, pickles, tomato & lettuce in a baguette ' + ZS, dfa='هات‌داگ، خیارشور، گوجه و کاهو در نان باگت ' + ZSF),
-     it(33, 'Zapata Hot Dog', 'هات‌داگ زاپاتا', '£11.50', den='Hot dog, mushrooms, cheese, tomato & lettuce in a baguette with pickle sauce.', dfa='هات‌داگ، قارچ، پنیر، گوجه و کاهو در نان باگت با سس خیارشور.'),
      it(34, 'Doner Hot Dog', 'هات‌داگ دونر', '£14.50', den='Hot dog, lamb doner, mushrooms, cheese, tomato & lettuce in a baguette with pickle sauce.', dfa='هات‌داگ، دونر گوشت، قارچ، پنیر، گوجه و کاهو در نان باگت با سس خیارشور.'),
      it(35, 'Ajdar Hot Dog', 'هات‌داگ اژدر', '£15.50', den='Hot dog, 2 slices beef salami, 1 chicken fillet steak, mushrooms, cheese, tomato & lettuce in a baguette with pickle sauce.', dfa='هات‌داگ، ۲ ورق کالباس گوشت، ۱ فیله استیک مرغ، قارچ، پنیر، گوجه و کاهو در نان باگت با سس خیارشور.'),   # Ryan, 29 Nov 2026 16:29
      it(36, 'Sosis Bandari', 'سوسیس بندری', '£9.50', den='Sausage with pickles, tomato, onion, parsley & spicy sauce, served in a baguette.', dfa='سوسیس با خیارشور، گوجه، پیاز و جعفری و سس تند، سرو در نان باگت.'),
@@ -82,7 +85,7 @@ PAGES = [
    ('DRINKS', 'نوشیدنی‌ها', 'DRINKS'),
  ]),
 ]
-SAUCES = [('Zapata Special Sauce', 'سس مخصوص زاپاتا'), ('Garlic', 'سس سیر'), ('Garlic & Dill', 'سس سیر و شوید'), ('Spicy Chilli', 'سس چیلی تند'), ('Ketchup', 'سس کچاپ'), ('Mayo', 'سس مایونز'), ('BBQ', 'سس باربیکیو')]   # Ryan, 26 Nov 2026 (photo): these six; 15:38 "add Zapata Special Sauce" (first, the house sauce). BBQ Persian is Claude's
+SAUCES = [('Zapata Special Sauce', 'سس مخصوص زاپاتا'), ('Garlic', 'سس سیر'), ('Garlic & Dill', 'سس سیر و شوید'), ('Spicy Chilli', 'سس چیلی تند'), ('Ketchup', 'سس کچاپ'), ('Mayo', 'سس مایونز'), ('BBQ', 'سس باربیکیو'), ('Honey Teriyaki', 'سس تریاکی عسلی')]   # Ryan, 13 Dec 2026: "Add teriyaki sauce with HONEY" (Persian is Claude's, for Mama to check)   # Ryan, 26 Nov 2026 (photo): these six; 15:38 "add Zapata Special Sauce" (first, the house sauce). BBQ Persian is Claude's
 DRINKS = [(37, 'Coca-Cola', 'کوکاکولا', '£1.50'), (38, 'Diet Coke', 'کوکا رژیمی', '£1.50'), (39, 'Fanta', 'فانتا', '£1.50'), (40, '7UP', 'سون‌آپ', '£1.50'),
           (41, 'Ayran', 'دوغ', '£2.00'), (42, 'Still Water', 'آب معدنی', '£1.50'), (43, 'Sparkling Water', 'آب گازدار', '£2.00'),
           (44, 'Istak', 'ایستک', '£1.50')]   # Mama, 24 Nov 2026: Istak £1.50. Ryan, 26 Nov 15:38: 41 just "Ayran" (دوغ), £2.00

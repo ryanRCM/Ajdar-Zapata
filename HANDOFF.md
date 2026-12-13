@@ -1,4 +1,4 @@
-# Ajdar Zapata · handoff · 3 Dec 2026 (both TVs on the current page, bridge removed; menu as of 29 Nov, print look 30 Nov)
+# Ajdar Zapata · handoff · 13 Dec 2026 (Zapata Specials section, Honey Teriyaki, cheesy fries; TVs locked in since 3 Dec)
 
 *Start with `CLAUDE.md`. Separate from LAIFE.* Ryan, 26 Nov 2026: "a finalized handoff so we don't lose this", "no more mix-ups".
 
@@ -8,12 +8,19 @@
 ## The outputs (all from the one list)
 | Output | What | How it's made |
 |---|---|---|
-| **TV board** (the shop's two TVs) | One menu across both TVs: ajdarzapata.co.uk/tv1 (left: Starters over Sandwiches, Burgers over Doner) and /tv2 (right: Platters, Shawarma, Hot Dogs in a wide column; Sauces, Drinks and the allergy notice small in a side column). To check it as a PDF: `node tools/board-pdf.cjs` → `menu/Ajdar_Zapata_TV_Board.pdf` | `python3 tools/make-sections.py && node tools/sections.cjs && python3 tools/make-sections.py layout`, then `node tools/tv-stills.cjs`, `node tools/check.cjs`, push to `main` |
+| **TV board** (the shop's two TVs) | One menu across both TVs: ajdarzapata.co.uk/tv1 (left: Starters over Sandwiches \| Zapata Specials over Burgers) and /tv2 (right: Doner over Platters \| Shawarma over Hot Dogs \| Sauces, Drinks and the allergy notice small in a side column; since 13 Dec 2026). To check it as a PDF: `node tools/board-pdf.cjs` → `menu/Ajdar_Zapata_TV_Board.pdf` | `python3 tools/make-sections.py && node tools/sections.cjs && python3 tools/make-sections.py layout`, then `node tools/tv-stills.cjs`, `node tools/check.cjs`, push to `main` |
 | **A4 to send out** (double-sided, orange with black ink: the leaflet's palette, 27 Nov) | `menu/Ajdar_Zapata_A4_Double_Sided.pdf` (27 Nov) · artifact "Ajdar Zapata A4 Menu" https://claude.ai/artifact/Lip9yS3R3pBajm6cpGiJEK | `python3 tools/a4-menu.py` → `menu/a4/Main.dc.html` (front), `Back.dc.html` (back); `node tools/a4-pdf.cjs` → the PDF; publish both artboards to that artifact |
 | **Leaflet** (A5, double-sided, orange; front: logo, photo, offer, address and phone; back: the whole menu with a photo per section; no ingredients, no allergy notice; Ryan 26, 27 and 29 Nov) | `menu/Ajdar_Zapata_Leaflet_A5.pdf` · artifact "Ajdar Zapata Leaflet" https://claude.ai/artifact/89Tw2CpFz5xUPwB4HESdyz | `python3 tools/leaflet.py` → `menu/leaflet/Main.dc.html` (front), `Back.dc.html` (back); `node tools/a4-pdf.cjs leaflet` → the PDF; publish both artboards to that artifact. The offer box: `OFFER` in `tools/leaflet.py` (Ryan's words from the shop's offer stand; empty = a box asking for it) |
 | **Black leaflet** (one A5 sheet, two sides, in the look of Ryan's own cover; Ryan 4 Dec 2026: 15:59 the A5 leaflet in his cover's design; 17:17-17:37 an 8-page booklet; 18:13 "One a5 2 pages the stamp bigger just add the ingredient English", "Only 2 pages"; 18:21 "2 pages not dupe") | **Send Ryan `menu/Ajdar_Zapata_Leaflet_A5_Black.pdf`**: the two A5 sides, nothing else (18:21: "2 pages not dupe": not a sheet with two copies on it) (no artifact) · his cover as he sent it: `menu/Ajdar_Zapata_Menu_Cover.pdf` | `python3 tools/alt-leaflet.py` → `menu/alt/leaflet.html`; `node tools/alt-pdf.cjs leaflet` → both PDFs (it sets the back's text size to the largest that fits). Below: "The black leaflet" |
 | **Chef sheet** (A3 landscape, one side, for the kitchen: Persian only, on white in three colours, the board's numbers, Persian names, sizes and ingredients, sauces, drinks; no prices; Ryan 27 Nov) | `menu/Ajdar_Zapata_Chef_Sheet_A3.pdf` · artifact "Ajdar Zapata Chef Sheet" https://claude.ai/artifact/Q4nFQ1S6tyxzziRunRyB3a | `python3 tools/chef-sheet.py` → `menu/chef/Main.dc.html`; `node tools/a4-pdf.cjs chef` → the PDF; publish to that artifact |
 | **Phone menu** (/menu/ for everyone else) | `menu/Ajdar_Zapata_Menu.pdf`, 4 orange pages | `python3 tools/make-menu.py && node tools/menu-pdf.cjs && pdftoppm -png -r 130 menu/Ajdar_Zapata_Menu.pdf site/menu/page` |
+
+## Ryan's decisions, 13 Dec 2026 (voice, 14:19-14:21)
+- **ZAPATA SPECIALS (ویژه‌های زاپاتا), a section of its own for all the Zapata items** ("add a specific section just for all the Zapata branded sandwiches ... to the menu board"): **14, 15, 19, 20, 21, 25, 33 moved there** (Ryan chose "all Zapata" and "move them"), numbers unchanged so the chef sheet still matches. Sandwiches are now 11-13, Burgers 16-18, Doner 22-24, Hot Dogs 32, 34-36.
+- **TVs:** left = Starters over Sandwiches | **Zapata Specials** (filled dark-red heading, yellow Persian, dark-red number tags; photo `salami-steak-sub`) over Burgers; right = Doner over Platters | Shawarma over Hot Dogs (food columns 1100 wide) | Sauces, Drinks, allergy notice. Text scale 0.646 (was 0.650). "Overall update it and make it nice."
+- **Sauces: + Honey Teriyaki** ("Add teriyaki sauce with HONEY"; Persian سس تریاکی عسلی is Claude's).
+- **4 Cheesy Fries is with mozzarella, £4.99** (was £3.99; ingredients "Fries with mozzarella."). **New 9 Cheesy Fries with Parmesan £4.99** (number 9 was free; Ryan chose it).
+- Printed: A4 front Starters, Sandwiches, Burgers | Zapata Specials, Doner (text K1 1.02, was 1.11, to fit); leaflet back Starters, Zapata Specials, Sandwiches, Burgers, Doner | Platters, Shawarma, Hot Dogs, Sauces, Drinks (K2 0.8, was 0.87; Zapata Specials has no photo there yet); black leaflet starters, Zapata, sandwiches, burgers | doner, platters, shawarma, hot dogs. Chef sheet text K 0.96 (was 0.98) to fit the new item and sauce.
 
 ## Ryan's decisions, 26 Nov 2026 (all in the list, all three outputs)
 - 32 Hot Dog **£9.50** (was £8.50).
@@ -54,7 +61,7 @@
 - 16:04 (Ryan): **24 Mixed Doner £11.50** (Mama's sheet had £12.50).
 - 16:05: the leaflet's offer is **the shop's loyalty card, word for word** (Ryan's photo): "LOYALTY CARD · DAILY REWARDS / £10 = 1 STAMP · £20+ = 2 STAMPS · ONE ORDER PER DAY / 5 STAMPS · 1 FREE SHAWARMA" (`OFFER` in `tools/leaflet.py`).
 
-## The menu on 26 Nov 2026, after Mama's sheet (snapshot; if this and `tools/make-menu.py` ever differ, the list wins)
+## The menu on 26 Nov 2026, after Mama's sheet (snapshot, before 13 Dec: see that day's decisions above; if this and `tools/make-menu.py` ever differ, the list wins)
 - **Starters & Sides**: 1 Chicken Wings · 5 pcs £5.49 · 2 Chicken Wings · 8 pcs £7.99 · 3 Fries M £2.99 / L £4.99 · 4 Cheesy Fries £3.99 · 5 Peri Peri Fries £3.49 · 6 Zapata Loaded Fries £7.99 · 7 Chicken Nuggets £4.99 · 8 Mexican Corn Cup £8.99 · 10 Coleslaw £3.99
 - **Sandwiches**: 11 Beef Salami Sandwich £13.00 · 12 Chicken Salami Sandwich £12.00 · 13 Mixed Salami Sandwich £12.50 · 14 Royal Zapata Sandwich £21.50 · 15 Giant Ajdar Zapata £22.50
 - **Burgers**: 16 Classic Burger £9.50 · 17 Double Cheeseburger £11.50 · 18 Chicken Fillet Burger £7.50 · 19 Zapata Fillet Chicken Burger £9.50 · 20 Royal Zapata Burger £13.50 · 21 Giant Zapata Burger £18.50
@@ -68,7 +75,8 @@
 ## Open (ask Ryan / Mama)
 - [ ] Ryan: keep the loyalty card on the leaflet? (Not on his 27 Nov version; kept, as he asked on 26 Nov.)
 - [ ] Ryan: TVs stay yellow? (27 Nov "same colour palette" was read as the A4.)
-- [ ] Mama to check Claude's Persian: سس باربیکیو (BBQ), فیله برگر مرغ زاپاتا (19).
+- [ ] Mama to check Claude's Persian: سس باربیکیو (BBQ), فیله برگر مرغ زاپاتا (19); 13 Dec: ویژه‌های زاپاتا (Zapata Specials), سس تریاکی عسلی (Honey Teriyaki), چیپس پنیری با پارمزان (9), چیپس با پنیر موتزارلا (4's ingredients).
+- [ ] A photo for Zapata Specials on the orange leaflet (none yet).
 - [ ] Ryan: should Pickle Sauce also be in the sauce list? (His photo stopped at BBQ.)
 
 ## A big menu update, step by step (Ryan, 26 Nov 2026: "I'm going to give you sheets and everything, and once we've confirmed it, update it with everything")

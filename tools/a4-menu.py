@@ -98,7 +98,7 @@ renderVals() {{ return {{}}; }}
 '''
 
 front = (f'<div style="display: flex; justify-content: center; margin-bottom: 8px"><img src="{LOGO}" alt="Ajdar Zapata Sandwich" style="width: 170px; height: 83px; object-fit: contain"></div>'
-         + cols(['STARTERS & SIDES', 'SANDWICHES'], ['BURGERS', 'DONER BAGUETTES'])
+         + cols(['STARTERS & SIDES', 'SANDWICHES', 'BURGERS'], ['ZAPATA SPECIALS', 'DONER BAGUETTES'])
          + '<div style="margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; font: 600 12px Barlow, sans-serif; color: ' + BROWN + '"><span>Continued overleaf →</span><span style="font-family: Vazirmatn, sans-serif; direction: rtl">ادامه در پشت صفحه</span></div>')
 
 sauces = ''.join(f'<div class="s"><span>{e(a)}</span><em>{e(b)}</em></div>' for a, b in SAUCES)
@@ -118,7 +118,7 @@ back = (f'<div style="display: flex; justify-content: center; margin-bottom: 8px
 </div>''')
 
 P = 'menu/a4/'
-open(P + 'Main.dc.html', 'w').write(page('Ajdar Zapata Menu – front', front, float(os.environ.get('K1','1.11'))))
+open(P + 'Main.dc.html', 'w').write(page('Ajdar Zapata Menu – front', front, float(os.environ.get('K1','1.02'))))
 open(P + 'Back.dc.html', 'w').write(page('Ajdar Zapata Menu – back', back, float(os.environ.get('K2','1.08'))))
 # self-check: every item, description and price from the repo list appears
 allx = [x for t in secs for x in secs[t][1]]

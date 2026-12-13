@@ -28,7 +28,7 @@ for n in ast.parse(open('tools/leaflet.py').read()).body:
     if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == 'OFFER':
         lf['OFFER'] = ast.literal_eval(n.value)
 OFFER = lf['OFFER']
-COLS = [['STARTERS & SIDES', 'SANDWICHES', 'BURGERS'], ['DONER BAGUETTES', 'DONER PLATTERS', 'SHAWARMA', 'HOT DOGS']]
+COLS = [['STARTERS & SIDES', 'ZAPATA SPECIALS', 'SANDWICHES', 'BURGERS'], ['DONER BAGUETTES', 'DONER PLATTERS', 'SHAWARMA', 'HOT DOGS']]   # 13 Dec 2026: Zapata Specials
 e = html.escape
 secs = {t: (fa, items) for _, _, ss in PAGES for t, fa, items in ss if isinstance(items, list)}
 names = {t: fa for _, _, ss in PAGES for t, fa, _ in ss}
