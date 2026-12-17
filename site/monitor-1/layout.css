@@ -5,8 +5,8 @@
 .sec-burgers { left: 19.643%; top: 67.501%; width: 21.738%; height: 31.388%; }
 .sec-doner { left: 42.006%; top: 1.111%; width: 17.139%; height: 50.132%; }
 .sec-platters { left: 42.006%; top: 52.354%; width: 17.139%; height: 46.535%; }
-.sec-shawarma { left: 59.769%; top: 1.111%; width: 24.037%; height: 46.167%; }
-.sec-hotdogs { left: 59.769%; top: 48.389%; width: 24.037%; height: 50.500%; }
+.sec-shawarma { left: 59.769%; top: 1.111%; width: 24.037%; height: 45.533%; }
+.sec-hotdogs { left: 59.769%; top: 47.755%; width: 24.037%; height: 51.134%; }
 .sec-drinks { left: 84.432%; top: 1.111%; width: 14.839%; height: 21.761%; }
 .sec-sauces { left: 84.432%; top: 23.983%; width: 14.839%; height: 20.167%; }
 html:not(.half-1):not(.half-2) .note { display: flex; position: absolute; z-index: 1; flex-direction: column; justify-content: center; padding: .8vh 1.2vh; color: var(--ink); text-align: left; left: 84.432%; top: 45.261%; width: 14.839%; height: 53.628%; }

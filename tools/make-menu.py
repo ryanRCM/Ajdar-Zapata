@@ -70,9 +70,9 @@ PAGES = [
      it(28, 'Mixed Doner Platter', 'خوراک دونر میکس', '£10.50', den='Mixed lamb & chicken doner with chips & salad.', dfa='دونر میکس گوشت و مرغ با چیپس و سالاد.'),
    ]),
    ('SHAWARMA', 'شاورما', [
-     it(29, 'Lamb Shawarma', 'شاورما گوشت', '£6.99', den='Lamb shawarma, tomato, onion, parsley, red cabbage & jalapeños with garlic and chilli sauce, wrapped in pitta bread.', dfa='شاورمای گوشت، گوجه، پیاز، جعفری، کلم قرمز و هالاپینو با سس سیر و چیلی، پیچیده در نان پیتا.'),
-     it(30, 'Chicken Shawarma', 'شاورما مرغ', '£5.99', den='Chicken shawarma, tomato, onion, parsley, red cabbage & jalapeños with garlic and chilli sauce, wrapped in pitta bread.', dfa='شاورمای مرغ، گوجه، پیاز، جعفری، کلم قرمز و هالاپینو با سس سیر و چیلی، پیچیده در نان پیتا.'),
-     it(31, 'Mixed Shawarma', 'شاورما میکس', '£6.99', den='Lamb & chicken shawarma, tomato, onion, parsley, red cabbage & jalapeños with garlic and chilli sauce, wrapped in pitta bread.', dfa='شاورمای گوشت و مرغ، گوجه، پیاز، جعفری، کلم قرمز و هالاپینو با سس سیر و چیلی، پیچیده در نان پیتا.'),
+     it(29, 'Lamb Shawarma', 'شاورما گوشت', '£6.99', den='Lamb shawarma, tomato, onion, parsley, red cabbage & jalapeños with garlic and chilli sauce, in a wrap.', dfa='شاورمای گوشت، گوجه، پیاز، جعفری، کلم قرمز و هالاپینو با سس سیر و چیلی، پیچیده در نان.'),
+     it(30, 'Chicken Shawarma', 'شاورما مرغ', '£5.99', den='Chicken shawarma, tomato, onion, parsley, red cabbage & jalapeños with garlic and chilli sauce, in a wrap.', dfa='شاورمای مرغ، گوجه، پیاز، جعفری، کلم قرمز و هالاپینو با سس سیر و چیلی، پیچیده در نان.'),
+     it(31, 'Mixed Shawarma', 'شاورما میکس', '£6.99', den='Lamb & chicken shawarma, tomato, onion, parsley, red cabbage & jalapeños with garlic and chilli sauce, in a wrap.', dfa='شاورمای گوشت و مرغ، گوجه، پیاز، جعفری، کلم قرمز و هالاپینو با سس سیر و چیلی، پیچیده در نان.'),
    ]),
  ]),
  ('Hot Dogs & Drinks', 'هات‌داگ و نوشیدنی', [
