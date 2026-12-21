@@ -15,6 +15,9 @@
 | **Chef sheet** (A3 landscape, one side, for the kitchen: Persian only, on white in three colours, the board's numbers, Persian names, sizes and ingredients, sauces, drinks; no prices; Ryan 27 Nov) | `menu/Ajdar_Zapata_Chef_Sheet_A3.pdf` · artifact "Ajdar Zapata Chef Sheet" https://claude.ai/artifact/Q4nFQ1S6tyxzziRunRyB3a | `python3 tools/chef-sheet.py` → `menu/chef/Main.dc.html`; `node tools/a4-pdf.cjs chef` → the PDF; publish to that artifact |
 | **Phone menu** (/menu/ for everyone else) | `menu/Ajdar_Zapata_Menu.pdf`, 4 orange pages | `python3 tools/make-menu.py && node tools/menu-pdf.cjs && pdftoppm -png -r 130 menu/Ajdar_Zapata_Menu.pdf site/menu/page` |
 
+## Ryan's decisions, 21 Dec 2026 (voice, 18:05)
+- **14 Royal Zapata Sandwich + 1 beef patty**, "and that's it" (price unchanged, £21.50). English "..., 2 slices beef salami, 1 beef patty, mushroom, ..."; Persian "... ۲ ورق کالباس گوشت، ۱ برگر گوشت، قارچ ..." (same words as 15). Rebuilt with `tools/build-all.sh`; menu-check: every output matches the list.
+
 ## Ryan's decisions, 17 Dec 2026 (voice, 17:26-17:27)
 - **Shawarma 29-31: no pitta.** "Get rid of the pita from the wrap", "update the menu board". English ingredients now end "..., in a wrap." (was "wrapped in pitta bread"); Persian "پیچیده در نان." (was "پیچیده در نان پیتا"). Rebuilt everything with `tools/build-all.sh`; all outputs match the list. In the sandbox the fonts had to be installed first (see "Building in a Claude sandbox"), or every panel comes out in fallback fonts and the leaflet back overflows.
 
