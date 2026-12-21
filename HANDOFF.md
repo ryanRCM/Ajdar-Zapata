@@ -17,7 +17,7 @@
 
 ## Ryan's decisions, 21 Dec 2026 (18:22-18:27): the black leaflet in red, and a white one to look at
 - With photos of the printed black leaflet: **"make it red instead of orange and make it much better, improve every aspect"**, then **"make background white instead of black for leaflet, let's see how it looks"**. Two versions, same words: `menu/Ajdar_Zapata_Leaflet_A5_Black.pdf` (red on black) and `menu/Ajdar_Zapata_Leaflet_A5_White.pdf` (red on white). **He hasn't picked one yet.**
-- 18:33 "put a nice slogan on both on the front page underneath the English name": **GO GIANT OR GO HUNGRY** (Claude's words, `SLOGAN` in `tools/alt-leaflet.py`; for Ryan to keep or swap).
+- 18:33 "put a nice slogan on both on the front page underneath the English name": 18:36 "it needs to be Persian Farsi text": **گرسنه بیا، سیر برو** (come hungry, leave full; Claude's words, for Mama to check; `SLOGAN` in `tools/alt-leaflet.py`; it was GO GIANT OR GO HUNGRY for a few minutes).
 - Front: his cover in red, the food bigger, the **Giant Ajdar Zapata** sandwich from his printed 9 Dec front (that picture was never in the repo: it was lifted off his photo, `tools/red-cover`; his original file would print sharper), a red loyalty card with 12 mm white stamp circles. Back: solid red headings, readable numbers, Burgers moved to the right column so both columns are full.
 
 ## Ryan's decisions, 21 Dec 2026 (18:07-18:19): the black flame board is the TV board
