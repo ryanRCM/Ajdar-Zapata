@@ -14,7 +14,7 @@ for t in ('red', 'white'):
     a = np.asarray(Image.open(M + t + '-art.webp').convert('RGBA')).copy()
     m = cv2.copyMakeBorder(cv2.resize(cv2.dilate(keep, np.ones((5, 5))), None, fx=S, fy=S, interpolation=cv2.INTER_LINEAR), 0, 0, PAD * S, PAD * S, cv2.BORDER_CONSTANT)[74 * S:1326 * S]
     h = cv2.copyMakeBorder(cv2.resize(hat, None, fx=S, fy=S, interpolation=cv2.INTER_LINEAR), 0, 0, PAD * S, PAD * S, cv2.BORDER_CONSTANT)[74 * S:1326 * S]
-    m = np.where(h > 127, 0, m)
+    m = np.where(cv2.dilate(h, np.ones((9, 9))) > 60, 0, m)   # no hairline of the hat left on the name
     name, rest = a.copy(), a.copy()
     name[..., 3] = (name[..., 3].astype(int) * m // 255).astype(np.uint8); rest[..., 3] = (rest[..., 3].astype(int) * (255 - m) // 255).astype(np.uint8)
     Image.fromarray(name[:460]).save(M + t + '-name.webp', quality=93, method=5); Image.fromarray(rest).save(M + t + '-rest.webp', quality=93, method=5)
