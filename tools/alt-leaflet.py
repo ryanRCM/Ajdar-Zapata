@@ -57,10 +57,13 @@ icx, itop = PW / 2 + X, Y + 78 * S
 iw, ih = AW * S * SI, AH * S * SI
 # the slogan, curved along the underside of the name; the picture under it a little smaller to make the room
 SLOGAN = 'گرسنه بیا، سیر برو'                                         # "Come hungry, leave full!" Ryan, 21 Dec 2026 18:36: "it needs to be Persian Farsi text" (Claude's words, for Mama to check)
-S2, top2 = 0.78, Y + 81
+NAME_FA = 'اژدر زاپاتا'                                              # the shop's name as in tools/make-menu.py (Ryan, 21 Dec 2026 18:42: "make ajdar Zapata Farsi as well underneath")
+S2, top2 = 0.762, Y + 91.5
 sys.path.insert(0, 'tools/red-cover')
 from bend import path as bend
-slogan = f'<svg class="slg" viewBox="0 0 {PW + 2 * X:.2f} 260" style="height:260px" role="img" aria-label="{e(SLOGAN)}"><path d="{bend(SLOGAN, icx, itop + 62.5, 350, 26)[0]}"/></svg>'
+slogan = (f'<svg class="slg" viewBox="0 0 {PW + 2 * X:.2f} 260" style="height:260px" role="img" aria-label="{e(NAME_FA)} · {e(SLOGAN)}">'
+          f'<path class="nfa" d="{bend(NAME_FA, icx, itop + 65, 350, 33)[0]}"/>'
+          + ''.join(f'<path d="{bend(w, icx, itop + 71, 340, 22, off)[0]}"/>' for w, off in zip(SLOGAN.split('، '), (127, -127))) + '</svg>')   # right half first, as Persian is read
 CARD_W, CARD_H = 470, 138
 card_top = Y + 1322 * S - CARD_H - 5
 lab = lambda cls, a, b: f'<div class="lab {cls}"><b>{a}</b><b>{b}</b></div>'
@@ -124,8 +127,8 @@ body {{ background: #444 }}
 .lab {{ position: absolute; background: #0b0202; border: 2px solid {O}; outline: 1px solid {O}; outline-offset: -5px; border-radius: 7px; padding: 8px 12px 9px; text-align: center; transform: rotate(-2.5deg); box-shadow: 0 0 12px rgba(232,18,26,.55) }}
 .lab b {{ display: block; font: 900 14.5px/1.06 'Roboto Slab', serif; color: #fff; letter-spacing: .3px; white-space: nowrap }}
 .l3x {{ left: 50%; transform: translateX(-50%); margin-left: -15px; padding: 6px 14px 7px }} .l3x b {{ font-size: 13.5px }}
-.slg {{ position: absolute; left: 0; top: 0; width: 100% }} .slg path {{ fill: #fff }}
-.l1x {{ left: 50px; top: 292px }} .l2x {{ right: 52px; top: 288px; transform: rotate(2.5deg) }}
+.slg {{ position: absolute; left: 0; top: 0; width: 100% }} .slg path {{ fill: #fff }} .slg .nfa {{ fill: #F4141B }}
+.l1x {{ left: 54px; top: 298px }} .l2x {{ right: 56px; top: 294px; transform: rotate(2.5deg) }}
 .lc {{ position: absolute; border-radius: 12px; background: linear-gradient(180deg, #F0161D, #B9070D); box-shadow: 0 0 0 2px #0b0202, 0 0 0 4px {O}, 0 0 22px rgba(255,40,30,.6) }}
 .lc::after {{ content: ''; position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,.55); border-radius: 9px; pointer-events: none }}
 .lci {{ position: absolute; inset: 11px 15px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between }}
@@ -177,7 +180,7 @@ body {{ background: #444 }}
 if WHITE:   # the white page: black words, red everything else
     CSS += '''
 .page { background: #fff; color: #111 }
-.slg path { fill: #111 }
+.slg path { fill: #111 } .slg .nfa { fill: #E8121A }
 .addr { background: #fff; color: #111; border-radius: 4px; font-size: 15.4px } .addr em, .addr span { color: #D40D14 }
 .lab { background: #E8121A; border-color: #E8121A; outline-color: rgba(255,255,255,.8); box-shadow: 0 2px 7px rgba(0,0,0,.35) }
 .lc { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #E8121A, 0 4px 14px rgba(0,0,0,.35) }

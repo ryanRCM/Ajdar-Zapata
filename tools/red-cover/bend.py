@@ -12,7 +12,7 @@ def path(text, cx, top, rad, size, off=0):
     buf.direction, buf.script, buf.language = 'rtl', 'Arab', 'fa'; hb.shape(font, buf)
     assert all(ord(c) in tt.getBestCmap() or c == ' ' for c in text), 'a letter is missing from the font'
     if ' ' in text:                        # the Arabic-only font file has no space of its own
-        words = [path(w, 0, 0, 1e9, size)[1] for w in reversed(text.split(' '))]; gap = size * .27; tot = sum(words) + gap * (len(words) - 1); x = -tot / 2; d = ''
+        words = [path(w, 0, 0, 1e9, size)[1] for w in reversed(text.split(' '))]; gap = size * .27; tot = sum(words) + gap * (len(words) - 1); x = off - tot / 2; d = ''
         for w, wd in zip(reversed(text.split(' ')), words): d += path(w, cx, top, rad, size, x + wd / 2)[0]; x += wd + gap
         return d, tot
     width = sum(p.x_advance for p in buf.glyph_positions) * k; x = off - width / 2; out = []
