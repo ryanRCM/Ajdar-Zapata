@@ -134,9 +134,9 @@ const server = http.createServer((req, res) => {
   // The shop TVs' page. (1) Its pictures (the two halves and the whole menu) were made from the menu as it is now.
   {
     const show = JSON.parse(fs.readFileSync(path.join(root, 'tv', 'show.json')));
-    const listed = [show.tv1, show.tv2, show.tv1x, show.tv2x, show.all];
+    const listed = [show.tv1, show.tv2, show.film1, show.film2, show.all];
     const missing = listed.filter(f => !fs.existsSync(path.join(root, 'tv', f)));
-    const stray = fs.readdirSync(path.join(root, 'tv')).filter(f => /\.(jpg|webp)$/.test(f) && !/^awake\./.test(f) && !listed.includes(f));
+    const stray = fs.readdirSync(path.join(root, 'tv')).filter(f => /\.(jpg|webp|mp4)$/.test(f) && !/^awake\./.test(f) && !listed.includes(f));
     const html = fs.readFileSync(path.join(root, 'tv', 'index.html'), 'utf8');
     const stamped = (html.match(tvPage.STAMP) || [''])[0] === `var PAGE = '${tvPage.version(html)}';` && show.page === tvPage.version(html);
     if (!stamped) console.log('❌ TV page version not stamped (run: node tools/tv-page.cjs)');
@@ -157,7 +157,7 @@ const server = http.createServer((req, res) => {
     p.on('domcontentloaded', () => loads++); p.on('request', r => asked.push(new URL(r.url()).pathname));
     await p.goto(base + url); await p.waitForTimeout(wait);
     const st = await p.evaluate(() => ({ path: location.pathname, on: (document.querySelector('img.on') || { getAttribute: () => '' }).getAttribute('src'),
-      video: !!document.querySelector('video') && !document.querySelector('video').paused, netlify: !!window.__netlifyRan })).catch(() => ({}));
+      video: [...document.querySelectorAll('video')].some(v => !v.paused), film: !!document.querySelector('#film.on'), netlify: !!window.__netlifyRan })).catch(() => ({}));
     await p.close();
     return { ...st, errs, loads, asked };
   };
@@ -166,9 +166,9 @@ const server = http.createServer((req, res) => {
     const shows = /\/tv\/tv1x?\./.test(r.on || '') ? 1 : /\/tv\/tv2x?\./.test(r.on || '') ? 2 : /\/tv\/all\./.test(r.on || '') ? 'all' : 0;
     const bad = r.asked.filter(a => /^\/(api|\.netlify\/functions)\//.test(a));
     const pass = want === 'menu' ? r.path === '/menu/' && !r.errs.length
-      : shows === want && r.loads === loads && r.video && !r.netlify && !r.errs.length && !bad.length;
+      : shows === want && r.loads === loads && r.video && (want === 'all' || r.film) && !r.netlify && !r.errs.length && !bad.length;
     ok = ok && pass;
-    console.log(`${pass ? '✅' : '❌'} ${label}: ${want === 'menu' ? 'went to ' + r.path : 'shows monitor ' + shows + ', page loads ' + r.loads + ', keep-awake video playing ' + r.video + ', Netlify script ran ' + r.netlify}${r.errs.length ? ', errors ' + r.errs.join('; ') : ''}${bad.length ? ', asked Netlify ' + bad.join(' ') : ''}`);
+    console.log(`${pass ? '✅' : '❌'} ${label}: ${want === 'menu' ? 'went to ' + r.path : 'shows monitor ' + shows + ', page loads ' + r.loads + ', a video playing ' + r.video + ', flames moving ' + r.film + ', Netlify script ran ' + r.netlify}${r.errs.length ? ', errors ' + r.errs.join('; ') : ''}${bad.length ? ', asked Netlify ' + bad.join(' ') : ''}`);
   };
   {
     const left = await b.newContext({ viewport: { width: 1920, height: 1080 } }), right = await b.newContext({ viewport: { width: 1920, height: 1080 } });

@@ -4,3 +4,5 @@ tools/.sections*
 tools/.a4-*
 tools/__pycache__/
 tools/.alt-*
+tools/flame/half-*.html
+tools/flame/__pycache__/

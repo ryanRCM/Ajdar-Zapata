@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Only this page's own code runs here: Netlify's injected badge script (/.netlify/scripts/hud) is refused. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' blob:">
 <title>Ajdar Zapata</title>
 <!-- The shop TVs' page (Ryan, 24 Nov 2026: "make it static", "make sure it doesn't kick it out", "Netlify is
      just the host"). The TVs' browser left the moving pages (/monitor-1/, /monitor-2/) within a minute every
@@ -29,15 +29,18 @@
      bottom (the start of its ID): a photo of it is enough to set it in show.json's "screens".
      How it is doing: every opening reports to /tv/ping.txt (Netlify's request log keeps a day of these):
      m = monitor, o = when it opened, s = seconds open, ev = what happened, v = the keep-awake video,
-     pic = the picture on the screen. -->
+     pic = the picture on the screen, film = the moving board over it (playing, loading, stalled, error, none). -->
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #ff5a16; cursor: none; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070403; cursor: none; }
   img { position: fixed; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
   img.on { opacity: 1; }
   /* the keep-awake video: in the corner, under the picture (it must be on the screen to count, not be seen) */
   video { position: fixed; z-index: 0; right: 0; bottom: 0; width: 64px; height: 64px; }
+  /* the moving board (21 Dec 2026): over the still picture of the same board, seen only while it is really playing */
+  #film { z-index: 2; left: 0; top: 0; right: auto; bottom: auto; width: 100%; height: 100%; object-fit: cover; opacity: 0; background: none; }
+  #film.on { opacity: 1; }
   /* only on a shop TV that doesn't know which it is: the end of its ID, for a photo (27 Nov 2026) */
-  #tag { position: fixed; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%); padding: 2px 10px;
+  #tag { position: fixed; z-index: 3; left: 50%; bottom: 0; transform: translateX(-50%); padding: 2px 10px;
     background: #1b120c; color: #ffd24a; font: 700 15px/1.2 sans-serif; letter-spacing: 2px; border-radius: 6px 6px 0 0; }
 </style>
 </head>
@@ -47,10 +50,10 @@
   <source src="/tv/awake.webm" type="video/webm">
   <source src="/tv/awake.mp4" type="video/mp4">
 </video>
-<img id="a" alt=""><img id="b" alt=""><div id="tag" hidden></div>
+<img id="a" alt=""><img id="b" alt=""><video id="film" muted loop playsinline disablepictureinpicture disableremoteplayback></video><div id="tag" hidden></div>
 <script>
 (function () {
-  var PAGE = 'aef7fa68da';   // this page's version: stamped by tools/tv-page.cjs, also into show.json as "page"
+  var PAGE = '30fced14af';   // this page's version: stamped by tools/tv-page.cjs, also into show.json as "page"
   var params = new URLSearchParams(location.search), preview = params.has('preview');
   var ua = navigator.userAgent, phone = /iPhone|iPad|iPod|Android.*Mobile|Mobile Safari/i.test(ua);
   // The shop TVs' own browser (24 Nov 2026: Android 9 WebView, board t963_ak301, Chrome 97), or any Android
@@ -107,7 +110,7 @@
   }
   video.addEventListener('playing', function () { vstate = 'playing'; });
   video.addEventListener('error', function () { vstate = 'error'; }, true);
-  video.addEventListener('pause', function () { if (!document.hidden) setTimeout(play, 1000); });
+  video.addEventListener('pause', function () { if (!document.hidden && !filmOn) setTimeout(play, 1000); });
   play();
   function wakeLock() {
     try { if (!lock && navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); }, function () {}); } catch (e) {}
@@ -125,6 +128,55 @@
     back.onerror = function () {};
     back.src = src;
   }
+  // ── The moving board (Ryan, 21 Dec 2026: flames): show.json's film1 / film2, a 6 s loop, over the still picture of
+  // the same board. It is fetched once and played from memory. It shows only while its clock really runs; if it can't
+  // play, stalls or fails three times, the still picture stays up and the keep-awake video takes over again.
+  var film = document.getElementById('film'), filmOn = false, filmName = '', filmUrl = '', filmFails = 0, filmAt = -1, filmStill = 0, filmState = 'none';
+  film.muted = true;
+  function filmHide(why) {
+    filmState = why; film.className = '';
+    if (filmOn) { filmOn = false; play(); }
+  }
+  function filmPlay() {
+    try { var p = film.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function putFilm(file) {
+    file = file || '';
+    if (file === filmName) return;
+    filmName = file; filmFails = 0; filmLoad();
+  }
+  function filmLoad() {
+    var file = filmName;
+    filmAt = -1; filmStill = 0;
+    if (!file) { filmHide('none'); film.removeAttribute('src'); film.load(); return; }
+    if (!filmOn) filmState = 'loading';
+    fetch('/tv/' + file).then(function (r) { if (!r.ok) throw new Error('film ' + r.status); return r.blob(); }).then(function (b) {
+      if (file !== filmName) return;
+      var old = filmUrl; filmUrl = URL.createObjectURL(b);
+      film.src = filmUrl; filmPlay();
+      if (old) URL.revokeObjectURL(old);
+    }).catch(function () { if (file === filmName) filmFail('nofile'); });
+  }
+  function filmFail(why) {
+    filmHide(why); filmFails++;
+    if (filmFails < 3) setTimeout(filmLoad, 15000);
+  }
+  film.addEventListener('error', function () { if (film.getAttribute('src')) filmFail('error'); });
+  setInterval(function () {   // is it really moving?
+    if (!filmName || !film.getAttribute('src') || document.hidden || filmFails >= 3) return;
+    var t = film.currentTime, moving = filmAt >= 0 && t !== filmAt && !film.paused;
+    filmAt = t;
+    if (moving) {
+      filmStill = 0; filmState = 'playing';
+      if (!filmOn) { filmOn = true; film.className = 'on'; video.pause(); }   // it keeps the screen on by itself now
+    } else {
+      filmStill++;
+      if (film.paused) filmPlay();
+      if (filmStill === 4) filmHide('stalled');
+      if (filmStill === 15) { filmStill = 0; filmFail('stalled'); }
+    }
+  }, 1000);
+
   // Read the list again every 30 seconds (Ryan, 24 Nov 2026: "do updates swiftly").
   function load() {
     fetch('/tv/show.json?t=' + Date.now() + '&p=' + PAGE, { cache: 'no-store' }).then(function (r) { return r.json(); })
@@ -140,6 +192,7 @@
         // the Christmas look from 1 Nov to 6 Jan (as site/season.js), else the plain one
         var d = new Date(), mo = d.getMonth() + 1, xmas = mo === 11 || mo === 12 || (mo === 1 && d.getDate() <= 6);
         put(mon ? (xmas && j['tv' + mon + 'x']) || j['tv' + mon] : j.all);
+        putFilm(mon ? j['film' + mon] : '');
       }).catch(function () {});
   }
   load();
@@ -160,7 +213,7 @@
 
   // ── How it is doing, for Netlify's request log (a plain file, so nothing runs on Netlify).
   function ping(ev) {
-    var q = new URLSearchParams({ id: id, m: mon, o: Math.round(opened / 1000), s: Math.round((Date.now() - opened) / 1000), v: vstate + (lock ? '-wl' : ''), pic: shown.replace('/tv/', '') });
+    var q = new URLSearchParams({ id: id, m: mon, o: Math.round(opened / 1000), s: Math.round((Date.now() - opened) / 1000), v: vstate + (lock ? '-wl' : ''), film: filmState, pic: shown.replace('/tv/', '') });
     if (ev) q.set('ev', ev);
     if (lastErr) { q.set('err', lastErr); lastErr = ''; }
     if (ev === 'open') q.set('scr', screen.width + 'x' + screen.height + ' page ' + innerWidth + 'x' + innerHeight + ' x' + (window.devicePixelRatio || 1) + ' mem ' + (navigator.deviceMemory || '?'));
@@ -168,7 +221,7 @@
   }
   function beat(ev) {
     if (!preview) fetch(ping(ev), { cache: 'no-store' }).catch(function () {});
-    if (video.paused && !document.hidden) play();
+    if (video.paused && !document.hidden && !filmOn) play();
   }
   function bye(ev) {   // a last word as the page is put away or closed
     if (preview) return;
@@ -176,7 +229,7 @@
     try { fetch(ping(ev), { keepalive: true }); } catch (e) {}
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) bye('hidden'); else { beat('shown'); play(); wakeLock(); }
+    if (document.hidden) bye('hidden'); else { beat('shown'); if (filmOn) filmPlay(); else play(); wakeLock(); }
   });
   window.addEventListener('pagehide', function () { bye('bye'); });
   document.addEventListener('freeze', function () { bye('frozen'); });

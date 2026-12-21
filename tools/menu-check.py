@@ -173,6 +173,21 @@ def check():
         shown = len(re.findall(r'src="/menu/page-\d+\.png"', rd('site/menu/index.html')))
         if pages != shown: bad.append(f'phone menu: the PDF has {pages} pages but site/menu/index.html shows {shown}')
     except FileNotFoundError: bad.append('phone menu not built')
+    # 3b. the flame board, what the two shop TVs show (tools/flame/board.py): every item in its own row, word for word
+    fl = [html.unescape(rd(f'tools/flame/half-{x}.html')) for x in (1, 2)]; both = ''.join(fl)
+    rows = {}
+    for r in re.findall(r'<div class="r">.*?(?=<div class="r">|<div class="sec|$)', both, re.S):
+        rows[int(re.search(r'class="n">(\d+)<', r).group(1))] = re.sub(r'<[^>]+>', '', r)
+    for n, x in items.items():
+        if n not in rows: bad.append(f'Flame board: {n} {x["en"]} missing'); continue
+        for v in [x['en'].split(' · ')[0].upper(), x['fa'], x['den'], x['dfa']] + [w for w in x['price'].split() if '£' in w]:
+            if v and v not in rows[n]: bad.append(f'Flame board: {n} missing "{v[:50]}"')
+    for n in set(rows) - set(items): bad.append(f'Flame board: {n} is not in the list')
+    for y in sauces:
+        if f'>{y[0].upper()}<' not in both or f'>{y[1]}<' not in both: bad.append(f'Flame board: sauce {y[0]} missing')
+    for y in drinks:
+        if f'<span class="n">{y[0]}</span><span class="t">{y[1].upper()}</span><span class="f" dir="rtl">{y[2]}</span><span class="p">{y[3]}</span>' not in both: bad.append(f'Flame board: drink {y[0]} wrong')
+    if both.count('class="sec note"') != 1: bad.append('Flame board: no allergy notice')
     # 4. the number ranges in the TV pages' picture labels ("Burgers, 16 to 21")
     for page in ('site/monitor-1/index.html', 'site/monitor-2/index.html'):
         for label, lo, hi in re.findall(r'alt="([^",]+), (\d+) to (\d+)"', rd(page)):

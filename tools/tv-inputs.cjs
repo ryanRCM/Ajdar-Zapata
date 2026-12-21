@@ -14,5 +14,8 @@ module.exports = function inputsHash() {
     h.update(path.relative(site, f).split(path.sep).join('/')); h.update(fs.readFileSync(f));
   });
   h.update(fs.readFileSync(path.join(__dirname, 'tv-stills.cjs')));
+  // the flame board (21 Dec 2026): its tools and photos, and the menu list it is written from
+  files(path.join(__dirname, 'flame')).filter(f => /\.(py|cjs|c|png)$/.test(f)).forEach(f => { h.update(path.relative(__dirname, f)); h.update(fs.readFileSync(f)); });
+  h.update(fs.readFileSync(path.join(__dirname, 'make-menu.py')));
   return h.digest('hex').slice(0, 12);
 };
