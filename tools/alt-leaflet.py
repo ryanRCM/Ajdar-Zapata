@@ -11,6 +11,10 @@ a5 2 pages the stamp bigger just add the ingredient English", "Only 2 pages" (th
          shawarma, hot dogs: the TVs' split leaves one column far longer once the ingredients are in), sauces and drinks
          side by side under them; a thin frame in the cover's orange with its diamonds (its own frame would take a
          quarter of the page), 4 mm in from the edge so a printer doesn't cut it
+21 Dec 2026 (Ryan): "make it red instead of orange and make it much better", then "make background white instead of black
+for leaflet let's see how it looks": red on black, and the same on white (python3 tools/alt-leaflet.py white &&
+node tools/alt-pdf.cjs white). The cover art is made by tools/red-cover (art.py, comp.py, white.py): his cover in red with
+the Giant Ajdar Zapata sandwich of his printed 9 Dec front, taken from his photo of it; stamp circles are 12 mm and white.
     python3 tools/alt-leaflet.py && node tools/alt-pdf.cjs leaflet
       -> menu/Ajdar_Zapata_Leaflet_A5_Black.pdf: the two A5 sides, what Ryan gets (18:21: "2 pages not dupe", so no
          sheet with two copies on it)
@@ -28,13 +32,14 @@ for n in ast.parse(open('tools/leaflet.py').read()).body:
     if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == 'OFFER':
         lf['OFFER'] = ast.literal_eval(n.value)
 OFFER = lf['OFFER']
-COLS = [['STARTERS & SIDES', 'ZAPATA SPECIALS', 'SANDWICHES', 'BURGERS'], ['DONER BAGUETTES', 'DONER PLATTERS', 'SHAWARMA', 'HOT DOGS']]   # 13 Dec 2026: Zapata Specials
+COLS = [['STARTERS & SIDES', 'ZAPATA SPECIALS', 'SANDWICHES'], ['BURGERS', 'DONER BAGUETTES', 'DONER PLATTERS', 'SHAWARMA', 'HOT DOGS']]   # 13 Dec 2026: Zapata Specials
 e = html.escape
 secs = {t: (fa, items) for _, _, ss in PAGES for t, fa, items in ss if isinstance(items, list)}
 names = {t: fa for _, _, ss in PAGES for t, fa, _ in ss}
 PHONE, ADDRESS = '020 8259 4026', '864 High Road, London N12 9RH'
-OUT = 'menu/alt/leaflet.html'
-L.picture(); L.frame('menu/alt/frame-leaflet.png', address_rule=False); L.frame('menu/alt/frame-rule.png', address_rule=True)
+WHITE = 'white' in sys.argv[1:]                                       # Ryan, 21 Dec 2026 18:27: "make background white instead of black"
+OUT = 'menu/alt/leaflet-white.html' if WHITE else 'menu/alt/leaflet.html'
+ART = 'white' if WHITE else 'red'
 X, Y, PW, PH, S = L.place(148)
 at = lambda x0, y0, x1, y1: f'left:{X + x0 * S:.2f}px;top:{Y + y0 * S:.2f}px;width:{(x1 - x0) * S:.2f}px;height:{(y1 - y0) * S:.2f}px'
 rel = lambda p: os.path.relpath(p, 'menu/alt')
@@ -45,36 +50,39 @@ earn = OFFER['lines'][0].split(' · ')                                # £10 = 1
 big1, big2 = OFFER['big'].split(' · ')                               # 5 STAMPS · 1 FREE SHAWARMA
 
 # ── front: his picture a little smaller inside its own frame, the loyalty card big under it, the address and phone
-L.inside('menu/alt/cover-inside.png')
-SI = 0.79                                                            # his picture at 79%: room for the card under it
-ix0, iy0, ix1, iy1 = L.INSIDE
-iw, ih, icx, itop = (ix1 - ix0) * S * SI, (iy1 - iy0) * S * SI, X + (ix0 + ix1) / 2 * S, Y + iy0 * S
-CARD_W, CARD_H = 462, 136
-card_top = Y + 1328 * S - 6 - CARD_H                                 # just over the rule above the address line
+RED, HOT, DARK = '#E8121A', '#FF3A30', '#8E0509'                         # Ryan, 21 Dec 2026: "make it red instead of orange"
+AW, AH, PADX = 1174, 1252, 60                                        # menu/alt/red-art.webp in the cover's own px (tools/red-cover)
+SI = 0.845                                                          # his picture bigger than before (it was 79%)
+icx, itop = PW / 2 + X, Y + 78 * S
+iw, ih = AW * S * SI, AH * S * SI
+CARD_W, CARD_H = 470, 138
+card_top = Y + 1322 * S - CARD_H - 5
+lab = lambda cls, a, b: f'<div class="lab {cls}"><b>{a}</b><b>{b}</b></div>'
 stamps = ''.join(f'<span class="st"><i>{i}</i></span>' for i in range(1, 6))
-card = (f'<div class="lc" style="left:{icx - CARD_W / 2:.2f}px;top:{card_top:.2f}px;width:{CARD_W}px;height:{CARD_H}px">{L.plate(CARD_W, CARD_H, r=13, edge=2.8)}'
+card = (f'<div class="lc" style="left:{X + PW / 2 - CARD_W / 2:.2f}px;top:{card_top:.2f}px;width:{CARD_W}px;height:{CARD_H}px">'
         f'<div class="lci"><div class="r1"><div class="lt"><small class="who">AJDAR ZAPATA</small><b>{e(title1).replace(" ", "<br>")}</b><small>{e(title2)}</small></div>'
-        f'<div class="row5">{stamps}<span class="to"></span><span class="prize"><img src="{M2("shawarma-wraps")}" alt=""></span></div></div>'
-        f'<b class="win">{e(big1)}<i></i>{e(big2)}</b>'
-        f'<div class="r3"><span>{e(earn[0])}</span><span>{e(earn[1])}</span><em>{e(earn[2])}</em></div></div></div>')
-front = (f'<section class="page front">{cv("frame-rule.png")}'
-         f'<img class="ins" src="cover-inside.png" style="left:{icx - iw / 2:.2f}px;top:{itop:.2f}px;width:{iw:.2f}px;height:{ih:.2f}px" alt="">'
-         f'{card}<div class="addr" style="{at(100, 1337, 955, 1395)}">{e(ADDRESS.upper())}<span>·</span><em>{PHONE}</em></div></section>')
+        f'<div class="row5">{stamps}<span class="to"></span><span class="prize"><img src="{rel("tools/flame/pics/wraps.png")}" alt=""></span></div></div>'
+        f'<b class="win">{e(big1)}<i></i>{e(big2)}</b><div class="r3"><span>{e(earn[0])}</span><span>{e(earn[1])}</span><em>{e(earn[2])}</em></div></div></div>')
+FIRE = '<img class="fire" src="red-fire.jpg" alt=""><div class="veil"></div>'
+front = (f'<section class="page front">{"" if WHITE else FIRE}'
+         f'<img class="ins" src="{ART}-art.webp" style="left:{icx - iw / 2:.2f}px;top:{itop:.2f}px;width:{iw:.2f}px;height:{ih:.2f}px" alt="">'
+         f'{lab("l1x", "GIANT", "AJDAR ZAPATA")}{lab("l2x", "GIANT", "BURGER")}{cv(ART + "-frame.png")}'
+         f'{card}<div class="lab l3x" style="top:{card_top - 17:.2f}px"><b>MEXICAN CORN</b></div><div class="addr" style="{at(100, 1337, 955, 1395)}">{e(ADDRESS.upper())}<span>·</span><em>{PHONE}</em></div></section>')
 
 # ── back: the whole menu with the ingredients in English: the food in two columns, sauces and drinks side by side under
 PW_, PH_ = 148 / 25.4 * 96, 210 / 25.4 * 96
 def thin_frame(m=14, gap=4.5):
     """The back's frame: the cover's orange double line and diamonds, thin, m px in from the edge."""
     x0, y0, x1, y1 = m, m, PW_ - m, PH_ - m
-    dia = lambda cx, cy, r: f'<path d="M{cx},{cy - r} L{cx + r},{cy} L{cx},{cy + r} L{cx - r},{cy} Z" fill="url(#dg)" stroke="#120700" stroke-width="1"/>'
+    dia = lambda cx, cy, r: f'<path d="M{cx},{cy - r} L{cx + r},{cy} L{cx},{cy + r} L{cx - r},{cy} Z" fill="url(#dg)" stroke="#0a0000" stroke-width="1"/>'
     return (f'<svg class="tf" viewBox="0 0 {PW_:.2f} {PH_:.2f}" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="#FFC75A"/><stop offset=".5" stop-color="{L.ORANGE}"/><stop offset="1" stop-color="#E2560A"/></linearGradient></defs>'
-            f'<rect x="{x0}" y="{y0}" width="{x1 - x0:.2f}" height="{y1 - y0:.2f}" fill="none" stroke="{L.ORANGE}" stroke-width="2.4"/>'
-            f'<rect x="{x0 + gap}" y="{y0 + gap}" width="{x1 - x0 - 2 * gap:.2f}" height="{y1 - y0 - 2 * gap:.2f}" fill="none" stroke="{L.ORANGE}" stroke-width="1"/>'
+            f'<stop offset="0" stop-color="#FF6A5A"/><stop offset=".5" stop-color="{RED}"/><stop offset="1" stop-color="#8E0509"/></linearGradient></defs>'
+            f'<rect x="{x0}" y="{y0}" width="{x1 - x0:.2f}" height="{y1 - y0:.2f}" fill="none" stroke="{RED}" stroke-width="2.4"/>'
+            f'<rect x="{x0 + gap}" y="{y0 + gap}" width="{x1 - x0 - 2 * gap:.2f}" height="{y1 - y0 - 2 * gap:.2f}" fill="none" stroke="{RED}" stroke-width="1"/>'
             + ''.join(dia(cx, cy, 8) for cx in (x0, x1) for cy in (y0, y1))
             + ''.join(dia(cx, cy, 6) for cx, cy in (((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1), (x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2))) + '</svg>')
 CW = 250
-head = lambda t: f'<div class="h">{L.plate(CW, 18, r=5, edge=1.8)}<b>{e(t)}</b><i>{e(names[t])}</i></div>'
+head = lambda t: f'<div class="h"><b>{e(t)}</b><i>{e(names[t])}</i></div>'
 def row(x):
     d = f'<div class="d">{e(x["den"])}</div>' if x['den'] else ''
     return (f'<div class="r"><span class="n">{x["n"]}</span><div class="b"><div class="l1"><span class="t">{e(x["en"])}</span>'
@@ -88,7 +96,7 @@ cols = (f'<div class="col">{"".join(sec(t) for t in COLS[0])}</div><div class="c
 back = f'<section class="page back">{thin_frame()}<div class="in">{cols}</div></section>'
 
 k = lambda px: f'calc(var(--k) * {px}px)'
-O, D, LB, C, SF, INK = L.ORANGE, L.DEEP, L.LABEL, L.CREAM, L.SOFT, L.INK
+O, D, LB, C, SF, INK = RED, HOT, '#FF5A4F', '#FFFFFF', '#F1E9E4', L.INK
 # Barlow Condensed's heavy weights, where installed from files (a Claude sandbox), are families of their own
 BC = "'Barlow Condensed ExtraBold', 'Barlow Condensed', sans-serif"
 BC9 = "'Barlow Condensed Black', 'Barlow Condensed', sans-serif"
@@ -103,58 +111,72 @@ body {{ background: #444 }}
 .addr {{ position: absolute; background: {INK}; display: flex; align-items: center; justify-content: center; gap: 8px;
   font: 800 14.6px/1 'Roboto Slab', serif; color: {C}; letter-spacing: .25px; white-space: nowrap }}
 .addr span, .addr em {{ color: {O}; font-style: normal }}
-/* front: the loyalty card */
-.lc {{ position: absolute; filter: drop-shadow(0 0 10px rgba(249,138,3,.65)) }}
-.lc .pl {{ position: absolute; left: 0; top: 0 }}
-.lci {{ position: absolute; inset: 11px 16px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center }}
-.r1 {{ width: 100%; display: flex; align-items: center; justify-content: space-around }}
-.lt {{ display: flex; flex-direction: column; align-items: center }}
-.lt small {{ font: 800 8px/1 'Roboto Slab', serif; color: {C}; letter-spacing: 2px; margin-top: 4px }}
-.lt small.who {{ color: {O}; letter-spacing: 2.4px; margin: 0 0 4px }}
-.lt b {{ font: 400 21px/.95 Rye, serif; color: {D}; -webkit-text-stroke: .55px {D}; text-shadow: 0 0 10px rgba(249,138,3,.5) }}
+/* front */
+.fire {{ position: absolute; left: 0; bottom: 0; width: 100%; height: 74%; object-fit: cover; object-position: 50% 100% }}
+.veil {{ position: absolute; inset: 0; background: linear-gradient(180deg, {L.PAGE} 26%, rgba(7,4,4,.35) 52%, rgba(7,4,4,.12) 70%, rgba(7,4,4,.62) 84%, rgba(7,4,4,.9) 100%) }}
+.lab {{ position: absolute; background: #0b0202; border: 2px solid {O}; outline: 1px solid {O}; outline-offset: -5px; border-radius: 7px; padding: 8px 12px 9px; text-align: center; transform: rotate(-2.5deg); box-shadow: 0 0 12px rgba(232,18,26,.55) }}
+.lab b {{ display: block; font: 900 14.5px/1.06 'Roboto Slab', serif; color: #fff; letter-spacing: .3px; white-space: nowrap }}
+.l3x {{ left: 50%; transform: translateX(-50%); margin-left: -15px; padding: 6px 14px 7px }} .l3x b {{ font-size: 13.5px }}
+.l1x {{ left: 47px; top: 283px }} .l2x {{ right: 49px; top: 279px; transform: rotate(2.5deg) }}
+.lc {{ position: absolute; border-radius: 12px; background: linear-gradient(180deg, #F0161D, #B9070D); box-shadow: 0 0 0 2px #0b0202, 0 0 0 4px {O}, 0 0 22px rgba(255,40,30,.6) }}
+.lc::after {{ content: ''; position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,.55); border-radius: 9px; pointer-events: none }}
+.lci {{ position: absolute; inset: 11px 15px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between }}
+.r1 {{ width: 100%; display: flex; align-items: center; justify-content: space-between }}
+.lt {{ display: flex; flex-direction: column; align-items: center; text-align: center }}
+.lt small {{ font: 800 7.8px/1 'Roboto Slab', serif; color: #fff; letter-spacing: 1.8px; margin-top: 4px }} .lt small.who {{ margin: 0 0 4px }}
+.lt b {{ font: 400 21.5px/.95 Rye, serif; color: #fff; -webkit-text-stroke: .4px #fff }}
 .row5 {{ display: flex; align-items: center; gap: 5px }}
-.st {{ width: 33px; height: 33px; border-radius: 50%; border: 2px dashed {O}; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 8px rgba(249,138,3,.3) }}
-.st i {{ font: 400 15px/1 Rye, serif; font-style: normal; color: rgba(249,138,3,.8) }}
-.to {{ width: 0; height: 0; border-left: 11px solid {O}; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin: 0 1px 0 3px }}
-.prize {{ width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFD27A, {O} 55%, #D9530A); box-shadow: 0 0 0 2.4px #0b0603, 0 0 0 4px {O}, 0 0 14px rgba(249,138,3,.75);
-  display: flex; align-items: center; justify-content: center; overflow: hidden }}
-.prize img {{ width: 90%; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)) }}
-.win {{ font: 400 15px/1 Rye, serif; color: {C}; display: flex; align-items: center; gap: 9px; white-space: nowrap; letter-spacing: .3px }}
-.win i {{ width: 7px; height: 7px; background: {O}; transform: rotate(45deg) }}
-.r3 {{ display: flex; align-items: center; gap: 10px }}
-.r3 span {{ font: 900 15.5px/1 {BC9}; color: #120700; background: linear-gradient(180deg, #FFC75A, {O} 60%, #E2560A); padding: 4px 10px 3px; border-radius: 6px;
-  box-shadow: 0 0 0 1.6px #0b0603, 0 0 0 2.8px {O}; letter-spacing: .3px; white-space: nowrap }}
-.r3 em {{ font: 800 10.5px/1 {BC}; font-style: normal; color: {O}; letter-spacing: 1.4px; white-space: nowrap }}
+.st {{ width: 45px; height: 45px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2.5px #fff, inset 0 0 0 4px #C90A11; display: flex; align-items: center; justify-content: center }}
+.st i {{ font: 400 19px/1 Rye, serif; font-style: normal; color: rgba(201,10,17,.38) }}
+.to {{ width: 0; height: 0; border-left: 10px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin: 0 0 0 2px }}
+.prize {{ width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #3a0a0a, #0b0202 70%); box-shadow: 0 0 0 2.5px #fff; display: flex; align-items: center; justify-content: center }}
+.prize img {{ width: 88% }}
+.r3 {{ display: flex; align-items: center; justify-content: center; gap: 12px }}
+.r3 span {{ font: 900 15px/1 {BC9}; color: #C2080F; background: #fff; padding: 4px 8px 3.5px; border-radius: 5px; letter-spacing: .2px; white-space: nowrap }}
+.win {{ font: 400 18px/1 Rye, serif; color: #fff; display: flex; align-items: center; gap: 9px; letter-spacing: .4px; white-space: nowrap }} .win i {{ width: 6px; height: 6px; background: #fff; transform: rotate(45deg) }}
+.r3 em {{ font: 800 12px/1 {BC}; font-style: normal; color: #fff; letter-spacing: 1.2px; white-space: nowrap }}
 /* back: the menu */
 .tf {{ position: absolute; inset: 0; width: 100%; height: 100% }}
 .in {{ position: absolute; left: 25.5px; right: 25.5px; top: 25.5px; bottom: 25px; display: grid; grid-template-columns: {CW}px {CW}px; grid-template-rows: 1fr auto;
   column-gap: 8px; row-gap: {k(4)} }}
 .col {{ display: flex; flex-direction: column; justify-content: space-between; min-height: 0 }}
 .sd {{ grid-column: 1 / 3; display: grid; grid-template-columns: {CW}px {CW}px; column-gap: 8px; align-items: start }}
-.h {{ position: relative; height: 18px; display: flex; align-items: center; justify-content: space-between; padding: 0 9px 0 10px; margin-bottom: {k(1)} }}
+.h {{ position: relative; height: 19px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 9px; margin-bottom: {k(1)}; border-radius: 4px; background: linear-gradient(180deg, #F0161D, #BE070D) }}
 .h .pl {{ position: absolute; left: 0; top: 0 }}
-.h b {{ position: relative; font: 400 11.2px/1 Rye, serif; color: {D}; -webkit-text-stroke: .35px {D}; padding-top: 1px; white-space: nowrap }}
-.h i {{ position: relative; font: 900 10.4px/1 Vazirmatn, sans-serif; font-style: normal; color: {LB}; direction: rtl; -webkit-text-stroke: .3px {LB} }}
-.r {{ display: flex; align-items: flex-start; gap: {k(4)}; padding: calc(var(--k) * 1.4px + var(--rp, 0px)) 1px calc(var(--k) * 1.6px + var(--rp, 0px)); border-bottom: 1px solid rgba(249,138,3,.2) }}
+.h b {{ position: relative; font: 400 12.4px/1 Rye, serif; color: #fff; -webkit-text-stroke: .25px #fff; letter-spacing: .3px; padding-top: 1px; white-space: nowrap }}
+.h i {{ position: relative; font: 900 11.4px/1 Vazirmatn, sans-serif; font-style: normal; color: #fff; direction: rtl }}
+.r {{ display: flex; align-items: flex-start; gap: {k(4)}; padding: calc(var(--k) * 1.4px + var(--rp, 0px)) 1px calc(var(--k) * 1.6px + var(--rp, 0px)); border-bottom: 1px solid rgba(255,70,60,.28) }}
 .r:last-child, .s:last-child {{ border-bottom: 0 }}
 .n, .dn {{ flex: 0 0 auto; width: {k(14)}; height: {k(14)}; position: relative; display: inline-flex; align-items: center; justify-content: center; isolation: isolate;
-  font: 900 {k(7)}/1 'Roboto Slab', serif; color: #1a0900 }}
-.n::before, .dn::before {{ content: ''; position: absolute; inset: 15%; transform: rotate(45deg); border-radius: 1px; z-index: -1;
-  background: linear-gradient(135deg, #FFC75A, {O} 52%, #E2560A); box-shadow: 0 0 0 .8px #000 }}
+  font: 900 {k(9)}/1 {BC9}; color: #fff }}
+.n::before, .dn::before {{ content: ''; position: absolute; inset: 0; border-radius: 3px; z-index: -1;
+  background: {O} }}
 .n {{ margin-top: {k(-0.5)} }}
 .dn {{ align-self: center }}
 .b {{ flex: 1; min-width: 0 }}
 .l1 {{ display: flex; align-items: center; gap: {k(4.5)} }}
 .t {{ flex: 1; min-width: 0; display: flex; align-items: baseline; font: 800 {k(11.5)}/1.06 {BC}; text-transform: uppercase; color: {C}; letter-spacing: .2px }}
-.t::after {{ content: ''; flex: 1 1 {k(8)}; min-width: {k(6)}; margin-left: {k(4)}; border-bottom: 1.5px dotted rgba(249,138,3,.5); transform: translateY(-{k(2.5)}) }}
+.t::after {{ content: ''; flex: 1 1 {k(8)}; min-width: {k(6)}; margin-left: {k(4)}; border-bottom: 1.5px dotted rgba(255,70,60,.6); transform: translateY(-{k(2.5)}) }}
 .f {{ font: 900 {k(10.5)}/1.15 Vazirmatn, sans-serif; color: {LB}; direction: rtl; white-space: nowrap; -webkit-text-stroke: .35px {LB} }}
-.p {{ font: 800 {k(12)}/1 {BC}; color: {O}; white-space: nowrap; min-width: {k(30)}; text-align: right }}
-.d {{ font: 600 {k(9.6)}/1.13 Barlow, sans-serif; color: {SF}; margin-top: {k(.5)} }}
-.s {{ display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: calc(var(--k) * 1.2px + var(--rp, 0px)) 2px calc(var(--k) * 1.4px + var(--rp, 0px)); border-bottom: 1px solid rgba(249,138,3,.2) }}
+.p {{ font: 900 {k(12.4)}/1 {BC9}; color: {D}; white-space: nowrap; min-width: {k(31)}; text-align: right; }}
+.d {{ font: 600 {k(9.6)}/1.13 Barlow, sans-serif; color: {SF}; margin-top: {k(.5)}; text-wrap: pretty }}
+.s {{ display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: calc(var(--k) * 1.2px + var(--rp, 0px)) 2px calc(var(--k) * 1.4px + var(--rp, 0px)); border-bottom: 1px solid rgba(255,70,60,.28) }}
 .s span {{ display: inline-flex; align-items: baseline; gap: {k(5)}; font: 800 {k(10.6)}/1.08 {BC}; text-transform: uppercase; color: {C}; letter-spacing: .2px }}
 .s em {{ font: 900 {k(9.8)}/1.12 Vazirmatn, sans-serif; font-style: normal; color: {LB}; direction: rtl; -webkit-text-stroke: .35px {LB} }}
-.s strong {{ font: 800 {k(11)}/1 {BC}; color: {O} }}
+.s strong {{ font: 900 {k(11.6)}/1 {BC9}; color: {D} }}
 """
+
+if WHITE:   # the white page: black words, red everything else
+    CSS += '''
+.page { background: #fff; color: #111 }
+.addr { background: #fff; color: #111; border-radius: 4px; font-size: 15.4px } .addr em, .addr span { color: #D40D14 }
+.lab { background: #E8121A; border-color: #E8121A; outline-color: rgba(255,255,255,.8); box-shadow: 0 2px 7px rgba(0,0,0,.35) }
+.lc { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #E8121A, 0 4px 14px rgba(0,0,0,.35) }
+.t, .s span { color: #0d0d0d } .d { color: #262626 }
+.f, .s em { color: #C00A11; -webkit-text-stroke-color: #C00A11 } .p, .s strong { color: #D40D14 }
+.n::before, .dn::before { box-shadow: none }
+.r, .s { border-bottom-color: rgba(200,10,18,.3) } .t::after { border-bottom-color: rgba(200,10,18,.55) }
+'''
 
 doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ajdar Zapata Leaflet</title>{L.FONTS}'
        f'<style>{CSS}</style></head><body>{front}{back}</body></html>')
