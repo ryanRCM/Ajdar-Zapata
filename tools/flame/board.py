@@ -19,6 +19,11 @@ PICS = {'STARTERS & SIDES': [('pics/fries.png', 86, '')], 'ZAPATA SPECIALS': [('
         'SHAWARMA': [('pics/wraps.png', 96, '')], 'HOT DOGS': [(P2 % 'salami-sub', 78, '')],
         'SAUCE SELECTION': [], 'DRINKS': []}
 LABEL = {'STARTERS & SIDES': 'STARTERS & SIDES'}
+# Shown in a second section on the TVs too (Ryan, 27 Dec 2026: "Add this to monitor immediately 33 hot dog £11.50
+# هات داگ زاپاتا"): 33 Zapata Hot Dog also with the hot dogs, in number order; it stays in Zapata Specials. Same
+# words and price, taken from the list.
+ALSO = {'HOT DOGS': [33]}
+ITEMS = {x['n']: x for s in SEC.values() if isinstance(s[2], list) for x in s[2]}
 
 def price(p):
     if p.startswith('M '):
@@ -49,7 +54,10 @@ def sec(t):
         h += ''.join(f'<div class="s"><span class="t">{e(a.upper())}</span><span class="f" dir="rtl">{e(b)}</span></div>' for a, b in D['SAUCES'])
     elif items == 'DRINKS':
         h += ''.join(f'<div class="k"><span class="n">{n}</span><span class="t">{e(a.upper())}</span><span class="f" dir="rtl">{e(b)}</span><span class="p">{p}</span></div>' for n, a, b, p in D['DRINKS'])
-    else: h += ''.join(row(x) for x in items)
+    else:
+        have = {x['n'] for x in items}
+        items = sorted(list(items) + [ITEMS[n] for n in ALSO.get(t, []) if n in ITEMS and n not in have], key=lambda x: x['n'])
+        h += ''.join(row(x) for x in items)
     cls = {'ZAPATA SPECIALS': ' zap', 'SAUCE SELECTION': ' side', 'DRINKS': ' side'}.get(t, '')
     return f'<div class="sec{cls}">{h}</div>'
 
