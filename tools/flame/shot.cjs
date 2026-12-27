@@ -6,7 +6,8 @@ const { chromium } = require('playwright'), path = require('path');
   const at = [];
   for (const [i, p] of pages.entries()) at.push(await p.evaluate(half => {
     let best = { k: 0 };   // every split of the width, the one that lets the text be largest
-    const G = half ? [[590, 660], [720, 800]] : [[500, 570], [650, 720]];
+    // right TV: wider range since 27 Dec 2026 (33 also under Hot Dogs: the middle column needs the width, the Doner column has the room)
+    const G = half ? [[470, 660], [720, 960]] : [[500, 570], [650, 720]];
     for (let a = G[0][0]; a <= G[0][1]; a += 10) for (let b = G[1][0]; b <= G[1][1]; b += 10) {
       const ws = [a, b, 1808 - a - b];
       let k = best.k + .002; while (k < 1 && window.fit(k, ws).every(x => x.left >= 0 && !x.wide)) { best = { k, ws }; k += .002; }
